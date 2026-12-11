@@ -73,9 +73,12 @@ jobs:
       - name: Pasang dependensi
         shell: bash
         run: |
-          # npm ci sering mati dengan "Exit handler never called!" di runner Node 24.
-          # npm install biasa + verifikasi biner lebih andal.
-          npm install --no-audit --no-fund
+          # npm di runner mati dengan "Exit handler never called!" saat memasang
+          # @remotion/compositor (paket biner opsional). pnpm menangani optional deps
+          # dengan benar, jadi pakai pnpm.
+          corepack enable
+          corepack prepare pnpm@9.15.4 --activate
+          pnpm install --config.confirmModulesPurge=false
           test -x node_modules/.bin/remotion || { echo "biner remotion tidak ada"; ls node_modules/.bin | head; exit 1; }
           node_modules/.bin/remotion versions
 
