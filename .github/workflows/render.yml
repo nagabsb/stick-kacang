@@ -68,11 +68,16 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: '22'
 
       - name: Pasang dependensi
-        run: npm ci || npm install
+        shell: bash
+        run: |
+          # npm ci sering mati dengan "Exit handler never called!" di runner Node 24.
+          # npm install biasa + verifikasi biner lebih andal.
+          npm install --no-audit --no-fund
+          test -x node_modules/.bin/remotion || { echo "biner remotion tidak ada"; ls node_modules/.bin | head; exit 1; }
+          node_modules/.bin/remotion versions
 
       - name: Pasang ffmpeg
         shell: bash
@@ -80,22 +85,19 @@ jobs:
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg
           ffmpeg -version | head -1
-          # Remotion mengunduh Chrome Headless Shell sendiri saat render pertama;
-          # `npx remotion browser ensure` tidak ada di 4.0.534.
-          npx remotion versions
 
       - name: Cek adegan (1 frame tiap 10 detik)
         shell: bash
         run: |
           mkdir -p cek
-          npx remotion still "src/projects/$PROYEK/entry.tsx" "$PROYEK-FILM" "cek/f0.png" --frame=60 --scale=0.4
+          node_modules/.bin/remotion still "src/projects/$PROYEK/entry.tsx" "$PROYEK-FILM" "cek/f0.png" --frame=60 --scale=0.4
           echo "frame uji ok"
 
       - name: Render MP4
         shell: bash
         run: |
           mkdir -p out
-          npx remotion render "src/projects/$PROYEK/entry.tsx" "$PROYEK-FILM" "out/$PROYEK.mp4" \
+          node_modules/.bin/remotion render "src/projects/$PROYEK/entry.tsx" "$PROYEK-FILM" "out/$PROYEK.mp4" \
             --codec=h264 --pixel-format=yuv420p --crf=20 --concurrency=2
 
       - name: Pastikan yuv420p (syarat Instagram)
