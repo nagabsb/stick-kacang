@@ -40,7 +40,7 @@ const Kartu: React.FC<{
 
 const StatusBar: React.FC<{ w: number; h: number; jam: string }> = ({ w, h, jam }) => (
   <g>
-    <text x={-w / 2 + 30} y={-h / 2 + 44} fontFamily={FONT} fontWeight={600} fontSize={22} fill={TXT}>{jam}</text>
+    <text x={-w / 2 + 30} y={-h / 2 + 44} fontFamily={FONT} fontWeight={600} fontSize={26} fill={TXT}>{jam}</text>
     {[0, 1, 2].map((i) => (
       <circle key={i} cx={w / 2 - 70 + i * 16} cy={-h / 2 + 36} r={4} fill={TXT} />
     ))}
@@ -49,12 +49,12 @@ const StatusBar: React.FC<{ w: number; h: number; jam: string }> = ({ w, h, jam 
 
 const Kepala: React.FC<{ w: number; y: number; nama: string; ket?: string }> = ({ w, y, nama, ket }) => (
   <g>
-    <text x={-w / 2 + 26} y={y + 10} fontFamily={FONT} fontWeight={800} fontSize={30} fill={TXT}>‹</text>
+    <path d={`M ${-w / 2 + 40},${y - 12} l -12,12 l 12,12`} fill="none" stroke={TXT} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
     <circle cx={-w / 2 + 100} cy={y} r={29} fill="#FFC2D6" />
     <circle cx={-w / 2 + 100} cy={y - 6} r={9} fill="#fff" />
     <ellipse cx={-w / 2 + 100} cy={y + 14} rx={17} ry={11} fill="#fff" />
-    <text x={-w / 2 + 144} y={y - 4} fontFamily={FONT} fontWeight={800} fontSize={29} fill={TXT}>{nama}</text>
-    {ket && <text x={-w / 2 + 144} y={y + 22} fontFamily={FONT} fontWeight={600} fontSize={20} fill={MUTED}>{ket}</text>}
+    <text x={-w / 2 + 144} y={y - 4} fontFamily={FONT} fontWeight={800} fontSize={32} fill={TXT}>{nama}</text>
+    {ket && <text x={-w / 2 + 144} y={y + 22} fontFamily={FONT} fontWeight={600} fontSize={24} fill={MUTED}>{ket}</text>}
   </g>
 );
 
@@ -79,7 +79,7 @@ const Bubble: React.FC<{
 const KolomKetik: React.FC<{ w: number; y: number; teks?: string }> = ({ w, y, teks = "Message..." }) => (
   <g>
     <rect x={-w / 2 + 28} y={y} width={w - 56} height={58} rx={29} fill="#F1F2F8" />
-    <text x={-w / 2 + 56} y={y + 38} fontFamily={FONT} fontWeight={600} fontSize={22} fill="#A8ABC8">{teks}</text>
+    <text x={-w / 2 + 56} y={y + 38} fontFamily={FONT} fontWeight={600} fontSize={26} fill="#A8ABC8">{teks}</text>
   </g>
 );
 
@@ -132,7 +132,8 @@ export const KartuGrid: React.FC<{
   return (
     <Kartu x={x} y={y} w={w} h={h} rot={rot} scale={scale}>
       <StatusBar w={w} h={h} jam={jam} />
-      <text x={-w / 2 + 30} y={-h / 2 + 88} fontFamily={FONT} fontWeight={800} fontSize={25} fill={TXT}>‹  {judul}</text>
+      <path d={`M ${-w / 2 + 44},${-h / 2 + 76} l -11,11 l 11,11`} fill="none" stroke={TXT} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+      <text x={-w / 2 + 66} y={-h / 2 + 91} fontFamily={FONT} fontWeight={800} fontSize={30} fill={TXT}>{judul}</text>
       {Array.from({ length: baris * 3 }).map((_, i) => {
         const r = Math.floor(i / 3), q = i % 3;
         const gx = -w / 2 + q * s, gy = -h / 2 + 118 + r * (s - 2);

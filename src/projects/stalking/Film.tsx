@@ -216,8 +216,8 @@ const BEATS: Beat[] = [
     kartu: <KartuGrid x={VW * 0.68} y={VH * 0.42} w={470} judul="Posts · 2019" isi={9} baris={3} jam="02.13" rot={3} /> },
 
   // 2 · sampai ketemu foto 2019 — grid membesar, kaget
-  { from: 200, to: 420, bg: "kamar", camFrom: 1.0, camTo: 1.14, camX: VW * 0.56,
-    actors: [{ nama: "raka", x: VW * 0.24, mood: "surprised", look: [8, 0], armR: 52, sweat: 0.4, scale: 1.1 }],
+  { from: 200, to: 420, bg: "cermin", camFrom: 1.0, camTo: 1.14, camX: VW * 0.56,
+    actors: [{ nama: "raka", x: VW * 0.68, mood: "surprised", look: [-8, 0], armR: 52, sweat: 0.4, scale: 1.1, facing: -1 }],
     kartu: <KartuGrid x={VW * 0.66} y={VH * 0.44} w={540} judul="Posts · 2019" isi={9} baris={3} jam="02.14" rot={2} /> },
 
   // 3 · pasti lo pernah — kafe, dua tokoh + DM
@@ -226,11 +226,11 @@ const BEATS: Beat[] = [
       { nama: "raka", x: VW * 0.22, mood: "worried", look: [4, 2], armR: 36, hold: <Phone glow={0.8} />, sweat: 0.5, scale: 0.95 },
       { nama: "bima", x: VW * 0.5, mood: "sly", look: [4, 0], armR: 34, scale: 0.95, facing: -1, glasses: true },
     ],
-    kartu: <KartuDM x={VW * 0.76} y={VH * 0.34} w={440} pesan="ngulik IG dia ya? 😏" nama="bima" ket="Active now" jam="02.20" dari="dia" scale={0.92} /> },
+    kartu: <KartuDM x={VW * 0.72} y={VH * 0.3} w={520} pesan="ngulik IG dia ya?" nama="bima" ket="Active now" jam="02.20" dari="dia" scale={1} /> },
 
   // 4 · foto seragam, lo zoom — close grid
-  { from: 640, to: 860, bg: "kamar", camFrom: 1.16, camTo: 1.3, camX: VW * 0.6,
-    actors: [{ nama: "raka", x: VW * 0.2, mood: "surprised", look: [8, 4], armR: 56, sweat: 0.7, scale: 1.05 }],
+  { from: 640, to: 860, bg: "halte", camFrom: 1.16, camTo: 1.3, camX: VW * 0.6,
+    actors: [{ nama: "raka", x: VW * 0.5, mood: "surprised", look: [0, 4], armR: 56, sweat: 0.7, scale: 1.18 }],
     kartu: <KartuGrid x={VW * 0.68} y={VH * 0.44} w={600} judul="seragam · 2019" isi={9} baris={3} jam="02.16" rot={-2} /> },
 
   // 5 · foto sama mantan, berhenti — taman, HP redup
@@ -243,8 +243,8 @@ const BEATS: Beat[] = [
     kartu: <Notif n={4} at={1090} f={0} x={110} y={-430} /> },
 
   // 7 · bukan satu, tiga puluh — notif beruntun, SINTA panik
-  { from: 1330, to: 1550, bg: "kamar", camFrom: 1.06, camTo: 1.18, camX: VW * 0.46,
-    actors: [{ nama: "sinta", x: VW * 0.42, mood: "worried", look: [0, 4], armR: 40, hold: <Phone />, sweat: 0.95, scale: 1.12 }],
+  { from: 1330, to: 1550, bg: "taman", camFrom: 1.06, camTo: 1.18, camX: VW * 0.46,
+    actors: [{ nama: "sinta", x: VW * 0.5, mood: "worried", look: [0, 4], armR: 40, hold: <Phone />, sweat: 0.95, scale: 1.16 }],
     kartu: <Notif n={10} at={1335} f={0} x={130} y={-470} /> },
 
   // 8 · dia tahu lo ngulik sampai mana — halte, berjauhan
@@ -271,7 +271,7 @@ const BEATS: Beat[] = [
     kartu: <Plakat x={VW * 0.5} y={VH * 0.2} teks="3 HAL" gaya="pink" ukuran={86} rot={-4} /> },
 
   // 12 · satu: scroll boleh, like jangan — grid + HP
-  { from: 2300, to: 2450, bg: "kamar", camFrom: 1.12, camTo: 1.0, camX: VW * 0.54,
+  { from: 2300, to: 2450, bg: "cermin", camFrom: 1.12, camTo: 1.0, camX: VW * 0.54,
     actors: [{ nama: "raka", x: VW * 0.24, mood: "neutral", armR: 34, hold: <Phone glow={0.9} />, scale: 1.1 }],
     kartu: <KartuGrid x={VW * 0.68} y={VH * 0.42} w={480} judul="Posts · 2019" isi={9} baris={3} jam="02.30" rot={3} /> },
 
@@ -281,7 +281,7 @@ const BEATS: Beat[] = [
       { nama: "raka", x: VW * 0.3, mood: "happy", armR: -60, scale: 1.08 },
       { nama: "sinta", x: VW * 0.72, mood: "happy", armR: -40, scale: 1.08, facing: -1 },
     ],
-    kartu: <KartuChat x={VW * 0.5} y={VH * 0.28} w={560} pesan="eh, foto 2019 lo yang di pantai itu di mana?" nama="sinta" dari="aku" scale={0.95} /> },
+    kartu: <KartuChat x={VW * 0.5} y={VH * 0.26} w={680} pesan="eh, foto 2019 lo di pantai itu di mana?" nama="sinta" dari="aku" scale={1} /> },
 
   // 14 · tiga: tutup IG, cari cerita — HP mati
   { from: 2620, to: 2800, bg: "atap", camFrom: 1.1, camTo: 1.0, camY: VH * 0.58,
