@@ -260,13 +260,13 @@ const Scene: React.FC<{ f: number; b: Beat; k: number }> = ({ f, b, k }) => {
    vo-01 f15 · vo-02 f240 · vo-03 f561 · vo-04 f721 · vo-05 f1004 · vo-06 f1251
    vo-07 f1435 · vo-08 f1626 · VOICE_END 1772 frame (59,0 dtk). */
 const BEATS: Beat[] = [
-  // 1 HOOK · kamar terang · MEDIUM-CLOSE (dada ke atas) · push-in · ponsel TERLIHAT
-  // Dihitung: s=2.3, zoom 1.5, camY=640 -> kepala y'≈405 (r 186), dagu-dada mengisi frame,
-  //   kaki y'≈1834 (keluar frame, wajar untuk medium-close).
-  //   tangan kanan armR 25 elbow -30: lokal (73,-224) -> dunia (707,1046) -> x'=790,
-  //   ponsel +90 px -> tepi kanan 880 < 1080. Tidak terpotong tepi.
-  { from: 0, to: 240, bg: "kamar", camFrom: 1.0, camTo: 1.5, camY: 640,
-    actors: [{ nama: "raka", x: VW * 0.5, mood: "worried", look: [4, 8], armR: 25, elbowR: -30, hold: <Phone />, scale: 2.3 }] },
+  // 1 HOOK · kamar terang · CLOSE-UP BUST · push-in · ponsel TERLIHAT utuh
+  // Dihitung (origin tokoh y=1560, transform y' = camY + (y-camY)*zoom):
+  //   s=2.2, zoom 1.7, camY=620 -> kepala y'≈467 (r 202, tepi atas 265 > 230),
+  //   dagu ≈669, pinggul y'≈1507 (di atas subtitle 1710) = bust shot, kaki keluar frame.
+  //   tangan kanan (armR 25, elbow -30) x'≈812, ponsel ±57 -> tepi 869 < 1080 (tidak terpotong).
+  { from: 0, to: 240, bg: "kamar", camFrom: 1.0, camTo: 1.7, camY: 620,
+    actors: [{ nama: "raka", x: VW * 0.5, mood: "worried", look: [4, 8], armR: 25, elbowR: -30, hold: <Phone />, scale: 2.2 }] },
 
   // 2 GEJALA · cermin · MEDIUM · 4 bubble terpisah bergantian (Raka kanan, Sinta kiri)
   // zoom 1.04, camY 700, camX 540: kartu x=560 w=520 h=760 y=690
