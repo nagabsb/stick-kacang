@@ -220,14 +220,14 @@ const BEATS: Beat[] = [
     ],
     kartu: <Plakat x={VW * 0.5} y={380} teks="Eh foto lo yang di pantai itu kapan? Keren." gaya="putih" ukuran={62} maks={18} rot={-3} /> },
 
-  // 5 CARA BACA · halte · MEDIUM (s 1.8) · tiga chip di kanan
-  { from: 872, to: 1166, bg: "halte", camFrom: 1.0, camTo: 1.55, camX: VW * 0.45, camY: 640,
+  // 5 CARA BACA · halte · MEDIUM (s 1.8) · tiga chip di kanan, tidak terpotong tepi
+  { from: 872, to: 1166, bg: "halte", camFrom: 1.0, camTo: 1.4, camX: VW * 0.45, camY: 640,
     actors: [{ nama: "dimas", x: VW * 0.32, mood: "sly", look: [8, -2], armR: -46, scale: 1.8 }],
     kartu: (
       <g>
-        <Chip x={VW * 0.74} y={560} teks="cerita panjang" warna="#C9E4CF" ukuran={34} />
-        <Chip x={VW * 0.76} y={676} teks="bales lama ya" warna="#FBD3C6" ukuran={34} />
-        <Chip x={VW * 0.7} y={792} teks="diem" warna="#DDD6F3" ukuran={34} />
+        <Chip x={VW * 0.64} y={520} teks="cerita panjang" warna="#C9E4CF" ukuran={32} />
+        <Chip x={VW * 0.66} y={640} teks="bales lama ya" warna="#FBD3C6" ukuran={32} />
+        <Chip x={VW * 0.6} y={760} teks="diem" warna="#DDD6F3" ukuran={32} />
       </g>
     ) },
 
@@ -257,6 +257,10 @@ export const LikeJamFilm: React.FC = () => {
         <Scene f={f} b={b} k={k} />
         <rect width={VW} height={VH} fill="#000" opacity={(1 - edge) * 0.3} />
       </svg>
+      {/* scrim: gradien gelap tipis di area subtitle supaya teks putih tetap terbaca
+          saat adegan close-up (dada kaos mengisi bawah layar) */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: VH - 420, height: 420,
+        background: "linear-gradient(to bottom, rgba(4,6,16,0) 0%, rgba(4,6,16,0.55) 55%, rgba(4,6,16,0.72) 100%)" }} />
       <Captions f={f} words={WORDS} chunks={CHUNKS} y={1700} />
       <Sequence from={15} durationInFrames={FILM_FRAMES - 15}>
         <Audio src={staticFile("projects/like-jam-2-pagi/narration.wav")} />
