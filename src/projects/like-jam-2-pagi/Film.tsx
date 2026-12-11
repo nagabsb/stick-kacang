@@ -190,21 +190,26 @@ const Scene: React.FC<{ f: number; b: Beat; k: number }> = ({ f, b, k }) => {
   );
 };
 
-/* batas adegan diambil dari alignment VO (lihat scripts/words_like.py):
+/* Batas adegan dari alignment VO (scripts/words_like.py):
    vo-01 0.00 · vo-02 6.15 · vo-03 14.29 · vo-04 21.22 · vo-05 29.51
-   vo-06 39.32 · vo-07 45.55 · vo-08 49.45 · VOICE_END 1657 frame */
+   vo-06 39.32 · vo-07 45.55 · vo-08 49.45 · VOICE_END 1657 frame.
+
+   Angka kamera dihitung, bukan ditebak. Dengan s=2.6 kepala ada di Y=343 (r=140);
+   untuk close-up bust: zoom 2.15 dengan camY=100 -> kepala jatuh di y≈620, r≈300,
+   bahu terlihat, kaki keluar layar. Dengan s=2.0 kepala di Y=624 (r=108);
+   zoom 1.7 + camY=520 -> medium setengah badan. Wide pakai zoom 1.0-1.2. */
 const BEATS: Beat[] = [
-  // 1 HOOK · kamar · CLOSE 2.6 · kamera push-in
-  { from: 0, to: 176, bg: "kamar", camFrom: 1.0, camTo: 1.35, camY: 620,
+  // 1 HOOK · kamar · CLOSE-UP BUST · push-in dari wide ke wajah
+  { from: 0, to: 176, bg: "kamar", camFrom: 1.0, camTo: 2.15, camY: 100,
     actors: [{ nama: "raka", x: VW * 0.5, mood: "worried", look: [4, 8], armR: 42, hold: <Phone />, scale: 2.6 }] },
 
-  // 2 GEJALA · cermin · medium · kartu chat "wih" (zoom kecil supaya kartu tidak keluar layar)
-  { from: 176, to: 415, bg: "cermin", camFrom: 1.0, camTo: 1.12, camX: VW * 0.42, camY: 780,
+  // 2 GEJALA · cermin · MEDIUM · kartu chat "wih" (zoom dibatasi supaya kartu utuh)
+  { from: 176, to: 415, bg: "cermin", camFrom: 1.0, camTo: 1.12, camX: VW * 0.5, camY: 760,
     actors: [{ nama: "raka", x: VW * 0.3, mood: "sad", look: [6, 6], armR: 38, hold: <Phone glow={0.6} />, scale: 2.0 }],
-    kartu: <KartuChat x={VW * 0.68} y={VH * 0.28} w={680} pesan="wih" nama="sinta" dari="aku" /> },
+    kartu: <KartuChat x={VW * 0.62} y={VH * 0.28} w={680} pesan="wih" nama="sinta" dari="aku" /> },
 
-  // 3 JANJI · kafe · medium · cewek di kanan
-  { from: 415, to: 623, bg: "kafe", camFrom: 1.0, camTo: 1.28, camY: 760,
+  // 3 JANJI · kafe · MEDIUM · cewek di kanan, kamera tarik mundur
+  { from: 415, to: 623, bg: "kafe", camFrom: 1.3, camTo: 1.12, camY: 900,
     actors: [{ nama: "sinta", x: VW * 0.66, mood: "happy", look: [-6, 0], armR: -34, scale: 2.0, facing: -1 }] },
 
   // 4 ALAT · taman · WIDE · dua tokoh · plakat kalimat contoh
@@ -215,23 +220,23 @@ const BEATS: Beat[] = [
     ],
     kartu: <Plakat x={VW * 0.5} y={380} teks="Eh foto lo yang di pantai itu kapan? Keren." gaya="putih" ukuran={62} maks={18} rot={-3} /> },
 
-  // 5 CARA BACA · halte · medium · tiga chip
-  { from: 872, to: 1166, bg: "halte", camFrom: 1.22, camTo: 1.0, camX: VW * 0.4, camY: 800,
+  // 5 CARA BACA · halte · MEDIUM · tiga chip di kanan
+  { from: 872, to: 1166, bg: "halte", camFrom: 1.0, camTo: 1.2, camX: VW * 0.45, camY: 720,
     actors: [{ nama: "dimas", x: VW * 0.32, mood: "sly", look: [8, -2], armR: -46, scale: 2.0 }],
     kartu: (
       <g>
-        <Chip x={VW * 0.74} y={600} teks="cerita panjang" warna="#C9E4CF" ukuran={34} />
-        <Chip x={VW * 0.76} y={716} teks="bales lama ya" warna="#FBD3C6" ukuran={34} />
-        <Chip x={VW * 0.7} y={832} teks="diem" warna="#DDD6F3" ukuran={34} />
+        <Chip x={VW * 0.72} y={600} teks="cerita panjang" warna="#C9E4CF" ukuran={34} />
+        <Chip x={VW * 0.74} y={716} teks="bales lama ya" warna="#FBD3C6" ukuran={34} />
+        <Chip x={VW * 0.68} y={832} teks="diem" warna="#DDD6F3" ukuran={34} />
       </g>
     ) },
 
-  // 6 LARANGAN · atap · WIDE · sendirian
-  { from: 1166, to: 1350, bg: "atap", camFrom: 1.24, camTo: 1.0, camY: 700,
+  // 6 LARANGAN · atap · WIDE · sendirian, kamera maju pelan
+  { from: 1166, to: 1350, bg: "atap", camFrom: 1.0, camTo: 1.22, camY: 700,
     actors: [{ nama: "arya", x: VW * 0.5, mood: "sad", look: [0, 10], armR: 20, scale: 1.0 }] },
 
-  // 7 INSIGHT · kamar · CLOSE 2.6 · kamera push-in
-  { from: 1350, to: 1470, bg: "kamar", camFrom: 1.0, camTo: 1.35, camY: 620,
+  // 7 INSIGHT · kamar · CLOSE-UP BUST · push-in
+  { from: 1350, to: 1470, bg: "kamar", camFrom: 1.0, camTo: 2.15, camY: 100,
     actors: [{ nama: "raka", x: VW * 0.5, mood: "neutral", look: [0, -6], scale: 2.6 }] },
 
   // 8 CTA · halte · WIDE · plakat SIMPEN
