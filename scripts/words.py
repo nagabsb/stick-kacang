@@ -72,12 +72,20 @@ def main():
             words.append([round((at + a) * FPS) + lead, round((at + b) * FPS) + lead, w])
         at += durasi(f)
 
-    # satu baris caption = maksimal 3 kata
+    # satu baris caption: pecah di tanda baca dulu, maksimal 4 kata.
+    # Potong buta tiap 3 kata membuat baris berakhir di tengah kalimat
+    # ("lo penasaran. Masalahnya") — itu yang bikin subtitle terasa berantakan.
     chunks, i = [], 0
     while i < len(words):
-        n = min(3, len(words) - i)
-        chunks.append([i, i + n - 1])
-        i += n
+        j, n = i, 0
+        while j < len(words) and n < 4:
+            n += 1
+            w = words[j][2]
+            j += 1
+            if w and w[-1] in ",.!?;:…":
+                break
+        chunks.append([i, j - 1])
+        i = j
 
     (proyek / "words.ts").write_text(
         "// dibuat scripts/words.py dari alignment ElevenLabs\n"
