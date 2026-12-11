@@ -203,36 +203,36 @@ const BEATS: Beat[] = [
   { from: 0, to: 176, bg: "kamar", camFrom: 1.0, camTo: 2.15, camY: 100,
     actors: [{ nama: "raka", x: VW * 0.5, mood: "worried", look: [4, 8], armR: 42, hold: <Phone />, scale: 2.6 }] },
 
-  // 2 GEJALA · cermin · MEDIUM · kartu chat "wih" (zoom dibatasi supaya kartu utuh)
-  { from: 176, to: 415, bg: "cermin", camFrom: 1.0, camTo: 1.12, camX: VW * 0.5, camY: 760,
+  // 2 GEJALA · cermin · MEDIUM (setengah badan, kepala 601 / pinggang 1324) · kartu chat "wih"
+  { from: 176, to: 415, bg: "cermin", camFrom: 1.0, camTo: 1.3, camX: VW * 0.5, camY: 700,
     actors: [{ nama: "raka", x: VW * 0.3, mood: "sad", look: [6, 6], armR: 38, hold: <Phone glow={0.6} />, scale: 2.0 }],
-    kartu: <KartuChat x={VW * 0.62} y={VH * 0.28} w={680} pesan="wih" nama="sinta" dari="aku" /> },
+    kartu: <KartuChat x={VW * 0.6} y={VH * 0.26} w={560} pesan="wih" nama="sinta" dari="aku" /> },
 
   // 3 JANJI · kafe · MEDIUM · cewek di kanan, kamera tarik mundur
-  { from: 415, to: 623, bg: "kafe", camFrom: 1.3, camTo: 1.12, camY: 900,
+  { from: 415, to: 623, bg: "kafe", camFrom: 1.3, camTo: 1.12, camY: 700,
     actors: [{ nama: "sinta", x: VW * 0.66, mood: "happy", look: [-6, 0], armR: -34, scale: 2.0, facing: -1 }] },
 
-  // 4 ALAT · taman · WIDE · dua tokoh · plakat kalimat contoh
-  { from: 623, to: 872, bg: "taman", camFrom: 1.0, camTo: 1.16, camY: 720,
+  // 4 ALAT · taman · WIDE · dua tokoh · plakat kalimat contoh (camY 1150: kaki ~1620, di atas subtitle)
+  { from: 623, to: 872, bg: "taman", camFrom: 1.0, camTo: 1.16, camY: 1150,
     actors: [
       { nama: "bima", x: VW * 0.3, mood: "neutral", look: [6, 0], armR: 30, scale: 1.2 },
       { nama: "sinta", x: VW * 0.68, mood: "happy", look: [-6, 0], armR: -26, scale: 1.2, facing: -1 },
     ],
     kartu: <Plakat x={VW * 0.5} y={380} teks="Eh foto lo yang di pantai itu kapan? Keren." gaya="putih" ukuran={62} maks={18} rot={-3} /> },
 
-  // 5 CARA BACA · halte · MEDIUM · tiga chip di kanan
-  { from: 872, to: 1166, bg: "halte", camFrom: 1.0, camTo: 1.2, camX: VW * 0.45, camY: 720,
-    actors: [{ nama: "dimas", x: VW * 0.32, mood: "sly", look: [8, -2], armR: -46, scale: 2.0 }],
+  // 5 CARA BACA · halte · MEDIUM (s 1.8) · tiga chip di kanan
+  { from: 872, to: 1166, bg: "halte", camFrom: 1.0, camTo: 1.55, camX: VW * 0.45, camY: 640,
+    actors: [{ nama: "dimas", x: VW * 0.32, mood: "sly", look: [8, -2], armR: -46, scale: 1.8 }],
     kartu: (
       <g>
-        <Chip x={VW * 0.72} y={600} teks="cerita panjang" warna="#C9E4CF" ukuran={34} />
-        <Chip x={VW * 0.74} y={716} teks="bales lama ya" warna="#FBD3C6" ukuran={34} />
-        <Chip x={VW * 0.68} y={832} teks="diem" warna="#DDD6F3" ukuran={34} />
+        <Chip x={VW * 0.74} y={560} teks="cerita panjang" warna="#C9E4CF" ukuran={34} />
+        <Chip x={VW * 0.76} y={676} teks="bales lama ya" warna="#FBD3C6" ukuran={34} />
+        <Chip x={VW * 0.7} y={792} teks="diem" warna="#DDD6F3" ukuran={34} />
       </g>
     ) },
 
   // 6 LARANGAN · atap · WIDE · sendirian, kamera maju pelan
-  { from: 1166, to: 1350, bg: "atap", camFrom: 1.0, camTo: 1.22, camY: 700,
+  { from: 1166, to: 1350, bg: "atap", camFrom: 1.0, camTo: 1.22, camY: 1150,
     actors: [{ nama: "arya", x: VW * 0.5, mood: "sad", look: [0, 10], armR: 20, scale: 1.0 }] },
 
   // 7 INSIGHT · kamar · CLOSE-UP BUST · push-in
@@ -240,7 +240,7 @@ const BEATS: Beat[] = [
     actors: [{ nama: "raka", x: VW * 0.5, mood: "neutral", look: [0, -6], scale: 2.6 }] },
 
   // 8 CTA · halte · WIDE · plakat SIMPEN
-  { from: 1470, to: FILM_FRAMES, bg: "halte", camFrom: 1.0, camTo: 1.18, camY: 720,
+  { from: 1470, to: FILM_FRAMES, bg: "halte", camFrom: 1.0, camTo: 1.18, camY: 1150,
     actors: [{ nama: "nadia", x: VW * 0.6, mood: "happy", look: [-6, 0], armR: -44, scale: 1.2, facing: -1 }],
     kartu: <Plakat x={VW * 0.5} y={400} teks="SIMPEN" gaya="pink" ukuran={100} rot={-5} /> },
 ];
@@ -257,7 +257,7 @@ export const LikeJamFilm: React.FC = () => {
         <Scene f={f} b={b} k={k} />
         <rect width={VW} height={VH} fill="#000" opacity={(1 - edge) * 0.3} />
       </svg>
-      <Captions f={f} words={WORDS} chunks={CHUNKS} y={1640} />
+      <Captions f={f} words={WORDS} chunks={CHUNKS} y={1700} />
       <Sequence from={15} durationInFrames={FILM_FRAMES - 15}>
         <Audio src={staticFile("projects/like-jam-2-pagi/narration.wav")} />
       </Sequence>
