@@ -216,11 +216,11 @@ const Scene: React.FC<{ f: number; b: Beat; k: number }> = ({ f, b, k }) => {
 /* ---------- BEATS: satu baris VO = satu adegan, latar & kamera beda ---------- */
 const BEATS: Beat[] = [
   // 1 · jam 2 pagi, jempol ke bawah — close-up kamar
-  { from: 0, to: 200, bg: "kamar", camFrom: 1.16, camTo: 1.06, camX: VW / 2, camY: VH * 0.52,
-    actors: [{ x: VW / 2, coat: COAT_A, mood: "neutral", look: [4, 8], armR: 44, hold: <Phone />, scale: 1.42 }] },
+  { from: 0, to: 200, bg: "kamar", camFrom: 1.52, camTo: 1.36, camX: VW / 2, camY: 620,
+    actors: [{ x: VW / 2, coat: COAT_A, mood: "neutral", look: [4, 8], armR: 44, hold: <Phone />, scale: 2.7 }] },
   // 2 · ketemu foto 2019 — kaget, medium cermin
-  { from: 200, to: 420, bg: "cermin", camFrom: 1.02, camTo: 1.1, camX: VW * 0.45,
-    actors: [{ x: VW * 0.5, coat: COAT_A, mood: "surprised", look: [0, -6], armR: 50, hold: <Phone />, sweat: 0.5, scale: 1.3 }] },
+  { from: 200, to: 420, bg: "cermin", camFrom: 1.16, camTo: 1.3, camX: VW * 0.46, camY: 780,
+    actors: [{ x: VW * 0.5, coat: COAT_A, mood: "surprised", look: [0, -6], armR: 50, hold: <Phone />, sweat: 0.5, scale: 2.0 }] },
   // 3 · pasti lo pernah — kafe, dua tokoh + cangkir
   { from: 420, to: 640, bg: "kafe", camFrom: 1.0, camTo: 1.07, camY: VH * 0.58,
     actors: [
@@ -229,14 +229,14 @@ const BEATS: Beat[] = [
     ],
     prop: <g transform={`translate(${VW * 0.5} 1360) scale(1.5)`}><Cangkir /></g> },
   // 4 · foto seragam, zoom — close ekstrem, kamera geser kanan
-  { from: 640, to: 860, bg: "kamar", camFrom: 1.3, camTo: 1.14, camX: VW * 0.6,
-    actors: [{ x: VW * 0.5, coat: COAT_A, mood: "surprised", look: [0, 6], armR: 56, hold: <Phone />, scale: 1.45 }] },
+  { from: 640, to: 860, bg: "kamar", camFrom: 1.62, camTo: 1.44, camX: VW * 0.58, camY: 640,
+    actors: [{ x: VW * 0.5, coat: COAT_A, mood: "surprised", look: [0, 6], armR: 56, hold: <Phone />, scale: 2.8 }] },
   // 5 · foto sama mantan, berhenti — sedih, taman
   { from: 860, to: 1080, bg: "taman", camFrom: 1.12, camTo: 1.0, camY: VH * 0.6,
     actors: [{ x: VW * 0.46, coat: COAT_A, mood: "sad", look: [0, 10], armR: 30, hold: <Phone glow={0.4} />, scale: 1.24 }] },
   // 6 · notifikasi: dia tahu — cewek di cermin, close
-  { from: 1080, to: 1330, bg: "cermin", camFrom: 1.04, camTo: 1.14, camX: VW * 0.52,
-    actors: [{ x: VW * 0.5, coat: COAT_B, mood: "surprised", look: [0, 0], hair: "bun", armR: 46, hold: <Phone />, scale: 1.34 }],
+  { from: 1080, to: 1330, bg: "cermin", camFrom: 1.2, camTo: 1.34, camX: VW * 0.52, camY: 760,
+    actors: [{ x: VW * 0.5, coat: COAT_B, mood: "surprised", look: [0, 0], hair: "bun", armR: 46, hold: <Phone />, scale: 2.0 }],
     prop: <Notif n={3} at={1085} f={0} /> },
   // 7 · bukan satu, tiga puluh — notifikasi beruntun
   { from: 1330, to: 1550, bg: "kamar", camFrom: 1.1, camTo: 1.2, camX: VW * 0.44,
@@ -261,8 +261,8 @@ const BEATS: Beat[] = [
   { from: 2140, to: 2300, bg: "taman", camFrom: 1.2, camTo: 1.06, camY: VH * 0.54,
     actors: [{ x: VW * 0.5, coat: COAT_A, mood: "neutral", armR: -120, scale: 1.4 }] },
   // 12 · scroll boleh, like jangan — kamar close
-  { from: 2300, to: 2450, bg: "kamar", camFrom: 1.24, camTo: 1.1, camX: VW * 0.56,
-    actors: [{ x: VW * 0.5, coat: COAT_A, mood: "neutral", armR: 34, hold: <Phone glow={0.9} />, scale: 1.38 }] },
+  { from: 2300, to: 2450, bg: "kamar", camFrom: 1.56, camTo: 1.4, camX: VW * 0.56, camY: 640,
+    actors: [{ x: VW * 0.5, coat: COAT_A, mood: "neutral", armR: 34, hold: <Phone glow={0.9} />, scale: 2.7 }] },
   // 13 · tanya langsung — dua tokoh berhadapan, halte
   { from: 2450, to: 2620, bg: "halte", camFrom: 1.0, camTo: 1.08, camY: VH * 0.58,
     actors: [
@@ -273,8 +273,8 @@ const BEATS: Beat[] = [
   { from: 2620, to: 2800, bg: "atap", camFrom: 1.1, camTo: 1.0, camY: VH * 0.6,
     actors: [{ x: VW * 0.44, coat: COAT_A, mood: "happy", armR: 18, hold: <Phone glow={0} />, scale: 1.22 }] },
   // 15 · insight — cermin, close pelan
-  { from: 2800, to: 2980, bg: "cermin", camFrom: 1.06, camTo: 1.18, camY: VH * 0.54,
-    actors: [{ x: VW * 0.5, coat: COAT_A, mood: "happy", look: [0, -8], scale: 1.42 }] },
+  { from: 2800, to: 2980, bg: "cermin", camFrom: 1.34, camTo: 1.54, camY: 620,
+    actors: [{ x: VW * 0.5, coat: COAT_A, mood: "happy", look: [0, -8], scale: 2.7 }] },
   // 16 · CTA — kafe, dua tokoh
   { from: 2980, to: FILM_FRAMES, bg: "kafe", camFrom: 1.12, camTo: 1.0, camY: VH * 0.58,
     actors: [
