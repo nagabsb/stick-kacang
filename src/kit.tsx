@@ -104,48 +104,95 @@ export const Figure: React.FC<FigureProps> = (p) => {
   const s = p.s ?? 1, fc = p.facing ?? 1, w = p.walk ?? 0;
   const walking = p.walk !== undefined && p.walk !== 0;
   const bob = (p.bob ?? 0) + (walking ? Math.abs(Math.sin(w)) * 6 : 0);
-  const hipY = -150 - bob, shY = -282 - bob, headY = -352 - bob;
+
+  /* ---- ANATOMI (perbaikan: dulu kepala mengambang tanpa leher, badan kotak) ----
+     Ukuran lama: kepala r=62 (diameter 124) menempel langsung ke bahu rata, badan
+     persegi tanpa pinggang, lengan keluar dari tengah torso. Terbaca seperti
+     kepala balon ditempel ke kotak. Sekarang:
+       kaki -10 · pinggul -168 · bahu -296 · leher -300..-318 · kepala r=54 di -372
+     Kepala 108 dari tinggi total ~432 = 25% (chibi wajar, bukan 30%).
+     Bahu miring, pinggang menyempit, ada leher dan kerah. */
+  const feetY = -10, hipY = -168 - bob, shY = -296 - bob;
+  const headY = -372 - bob, HR = 54;
   const step = walking ? Math.sin(w) * 34 : 0;
   const lift = (ph: number) => (walking ? Math.max(0, Math.sin(ph)) * 14 : 0);
-  const feet: [number, number][] = [[-20 - step, -10 - lift(w + Math.PI)], [20 + step, -10 - lift(w)]];
+  const feet: [number, number][] = [[-22 - step, feetY - lift(w + Math.PI)], [22 + step, feetY - lift(w)]];
   const armSwing = walking ? Math.sin(w) * 22 : 0;
-  // angles: 0 = hanging straight down, positive = swung forward (towards where the figure faces)
-  const aL = limb(-40, shY + 10, (p.armL ?? -10) + armSwing, 120, p.elbowL ?? 0);
-  const aR = limb(40, shY + 10, (p.armR ?? 10) - armSwing, 120, p.elbowR ?? 0);
   const coat = p.labCoat ? "#f4f4f2" : p.coat;
+  const dark = p.coatDark ?? mix(p.coat, "#000000", 0.32);
   const blink = p.blink ?? 1;
+  // bahu: lengan keluar dari ujung bahu, bukan dari tengah badan
+  const aL = limb(-44, shY + 12, (p.armL ?? -10) + armSwing, 128, p.elbowL ?? 0);
+  const aR = limb(44, shY + 12, (p.armR ?? 10) - armSwing, 128, p.elbowR ?? 0);
+  const hand = (x: number, y: number) => (
+    <g>
+      <ellipse cx={x} cy={y} rx={13} ry={14} fill="#fbfbf8" stroke={INK} strokeWidth={5} />
+      <ellipse cx={x - 9} cy={y - 6} rx={5} ry={7} fill="#fbfbf8" stroke={INK} strokeWidth={3.5} />
+    </g>
+  );
   return (
     <g transform={`translate(${p.x} ${p.y}) scale(${s * fc} ${s})`}>
-      <ellipse cx={0} cy={2} rx={70} ry={11} fill="#000" opacity={0.22} />
-      {/* legs: single ink lines, sneakers */}
-      {feet.map(([fx, fy], k) => (
-        <g key={k}>
-          <path d={`M ${k ? 14 : -14},${hipY} L ${fx},${fy - 6}`} stroke={INK} strokeWidth={9} strokeLinecap="round" />
-          <path d={`M ${fx - 16},${fy + 4} q -2,-16 14,-16 l 10,0 q 20,2 22,16 z`} fill="#fbfbf8" stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
-        </g>
-      ))}
-      {/* back arm */}
+      <ellipse cx={0} cy={2} rx={62} ry={10} fill="#000" opacity={0.24} />
+      {/* kaki: ada lutut, sepatu lebih besar supaya terasa berpijak */}
+      {feet.map(([fx, fy], k) => {
+        const hx = k ? 18 : -18;
+        const kx = hx + (fx - hx) * 0.45 + (k ? 4 : -4);
+        return (
+          <g key={k}>
+            <path d={`M ${hx},${hipY + 4} L ${kx},${(hipY + fy) / 2} L ${fx},${fy - 8}`}
+              stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={`M ${fx - 20},${fy + 4} q -3,-18 16,-18 l 12,0 q 24,2 26,18 z`}
+              fill="#fbfbf8" stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+          </g>
+        );
+      })}
+      {/* lengan belakang */}
       <path d={aL.d} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx={aL.hx} cy={aL.hy} r={15} fill="#fbfbf8" stroke={INK} strokeWidth={5.5} />
-      {/* torso: one costume colour */}
-      <path d={`M ${-46},${shY} Q 0,${shY - 16} 46,${shY} L ${p.labCoat ? 62 : 56},${hipY + 6} Q 0,${hipY + 18} ${p.labCoat ? -62 : -56},${hipY + 6} Z`} fill={coat} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
-      {p.labCoat ? <path d={`M 0,${shY - 8} L 0,${hipY + 12} M -18,${shY - 4} L 0,${shY + 34} L 18,${shY - 4}`} stroke={INK} strokeWidth={4} fill="none" /> : <path d={`M 0,${shY + 4} L 0,${hipY + 10}`} stroke={p.coatDark ?? mix(p.coat, "#000000", 0.35)} strokeWidth={4} />}
-      {!p.labCoat && <path d={`M -30,${hipY - 34} l 20,0 M 10,${hipY - 34} l 20,0`} stroke={p.coatDark ?? mix(p.coat, "#000000", 0.35)} strokeWidth={4} strokeLinecap="round" />}
-      {p.scarf && <path d={`M -38,${shY - 6} Q 0,${shY + 18} 38,${shY - 6} L 34,${shY + 10} Q 0,${shY + 32} -34,${shY + 10} Z M 18,${shY + 14} l 8,44 l 16,-4 l -10,-40`} fill={p.scarf} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
-      {/* head */}
-      <g transform={`rotate(${p.headTilt ?? 0} 0 ${headY + 50})`}>
-        {p.hair === "bun" && <g><circle cx={0} cy={headY - 66} r={26} fill={p.hairColor ?? "#b9b6b0"} stroke={INK} strokeWidth={LINE} /></g>}
-        <circle cx={0} cy={headY} r={62} fill="#fbfbf8" stroke={INK} strokeWidth={LINE} />
-        {p.hair === "bun" && <path d={`M ${-60},${headY - 12} Q ${-56},${headY - 66} 0,${headY - 64} Q ${56},${headY - 66} ${60},${headY - 12} Q 30,${headY - 40} 0,${headY - 40} Q -30,${headY - 40} ${-60},${headY - 12} Z`} fill={p.hairColor ?? "#b9b6b0"} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />}
-        {(p.hair ?? "tuft") === "tuft" && <path d={`M -10,${headY - 60} q 2,-26 22,-24 q -16,6 -8,22`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />}
-        <Face mood={p.mood ?? "neutral"} look={p.look ?? [0, 0]} blink={blink} cy={headY + 6} />
-        {p.glasses && <g fill="none" stroke={INK} strokeWidth={4}><circle cx={-21 + (p.look?.[0] ?? 0)} cy={headY + 2 + (p.look?.[1] ?? 0)} r={16} /><circle cx={21 + (p.look?.[0] ?? 0)} cy={headY + 2 + (p.look?.[1] ?? 0)} r={16} /><path d={`M ${-5 + (p.look?.[0] ?? 0)},${headY + 2 + (p.look?.[1] ?? 0)} l 10,0`} /></g>}
-        {(p.sweat ?? 0) > 0.01 && <path d={`M 66,${headY - 34} q -12,18 0,24 q 12,-6 0,-24 z`} fill="#8fd0ff" stroke={INK} strokeWidth={4} opacity={p.sweat} transform={`translate(0 ${(1 - (p.sweat ?? 0)) * -10})`} />}
+      {hand(aL.hx, aL.hy)}
+      {/* badan: bahu miring, pinggang menyempit, ujung baju tidak kaku */}
+      <path
+        d={`M -52,${shY} Q 0,${shY - 20} 52,${shY} L 46,${hipY - 6} Q 0,${hipY + 14} -46,${hipY - 6} Z`}
+        fill={coat} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+      {/* kerah */}
+      {!p.labCoat && (
+        <path d={`M -20,${shY - 2} L 0,${shY + 22} L 20,${shY - 2}`}
+          fill="none" stroke={dark} strokeWidth={4.5} strokeLinejoin="round" strokeLinecap="round" />
+      )}
+      {p.labCoat && <path d={`M 0,${shY - 4} L 0,${hipY + 8} M -18,${shY} L 0,${shY + 34} L 18,${shY}`} stroke={INK} strokeWidth={4} fill="none" />}
+      {/* saku */}
+      {!p.labCoat && <path d={`M -30,${hipY - 46} l 20,0 M 10,${hipY - 46} l 20,0`} stroke={dark} strokeWidth={4} strokeLinecap="round" />}
+      {p.scarf && <path d={`M -40,${shY - 4} Q 0,${shY + 20} 40,${shY - 4} L 36,${shY + 12} Q 0,${shY + 34} -36,${shY + 12} Z`} fill={p.scarf} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
+      {/* LEHER: ini yang bikin kepala tidak lagi mengambang */}
+      <path d={`M -15,${shY + 2} L -15,${shY - 26} Q 0,${shY - 32} 15,${shY - 26} L 15,${shY + 2} Z`}
+        fill="#fbfbf8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      {/* kepala */}
+      <g transform={`rotate(${p.headTilt ?? 0} 0 ${headY + 54})`}>
+        {p.hair === "bun" && <circle cx={0} cy={headY - HR - 6} r={23} fill={p.hairColor ?? "#b9b6b0"} stroke={INK} strokeWidth={LINE} />}
+        <circle cx={0} cy={headY} r={HR} fill="#fbfbf8" stroke={INK} strokeWidth={LINE} />
+        {p.hair === "bun" && (
+          <path d={`M ${-HR + 3},${headY - 10} Q ${-HR + 6},${headY - HR - 4} 0,${headY - HR - 2} Q ${HR - 6},${headY - HR - 4} ${HR - 3},${headY - 10} Q 26,${headY - 34} 0,${headY - 34} Q -26,${headY - 34} ${-HR + 3},${headY - 10} Z`}
+            fill={p.hairColor ?? "#b9b6b0"} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+        )}
+        {(p.hair ?? "tuft") === "tuft" && (
+          <path d={`M -9,${headY - HR + 4} q 2,-23 20,-21 q -15,5 -7,19`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+        )}
+        <Face mood={p.mood ?? "neutral"} look={p.look ?? [0, 0]} blink={blink} cy={headY + 4} />
+        {p.glasses && (
+          <g fill="none" stroke={INK} strokeWidth={4}>
+            <circle cx={-19 + (p.look?.[0] ?? 0)} cy={headY + 2 + (p.look?.[1] ?? 0)} r={14} />
+            <circle cx={19 + (p.look?.[0] ?? 0)} cy={headY + 2 + (p.look?.[1] ?? 0)} r={14} />
+            <path d={`M ${-5 + (p.look?.[0] ?? 0)},${headY + 2 + (p.look?.[1] ?? 0)} l 10,0`} />
+          </g>
+        )}
+        {(p.sweat ?? 0) > 0.01 && (
+          <path d={`M ${HR + 4},${headY - 30} q -11,16 0,21 q 11,-5 0,-21 z`} fill="#8fd0ff" stroke={INK} strokeWidth={4}
+            opacity={p.sweat} transform={`translate(0 ${(1 - (p.sweat ?? 0)) * -10})`} />
+        )}
       </g>
-      {/* front arm + anything held */}
+      {/* lengan depan + benda yang dipegang */}
       <path d={aR.d} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       {p.holdR && <g transform={`translate(${aR.hx} ${aR.hy})`}>{p.holdR}</g>}
-      <circle cx={aR.hx} cy={aR.hy} r={15} fill="#fbfbf8" stroke={INK} strokeWidth={5.5} />
+      {hand(aR.hx, aR.hy)}
     </g>
   );
 };
