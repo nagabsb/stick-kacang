@@ -112,8 +112,15 @@ export const Figure: React.FC<FigureProps> = (p) => {
        kaki -10 · pinggul -168 · bahu -296 · leher -300..-318 · kepala r=54 di -372
      Kepala 108 dari tinggi total ~432 = 25% (chibi wajar, bukan 30%).
      Bahu miring, pinggang menyempit, ada leher dan kerah. */
-  const feetY = -10, hipY = -168 - bob, shY = -296 - bob;
-  const headY = -372 - bob, HR = 54;
+  /* ---- RUMUS PROPORSI (diukur, bukan ditebak) ----
+     Lama: kepala 108 · leher 28 · badan 104x128 (rasio 0.81 = persegi) · kaki 158.
+     Masalahnya: kaki lebih panjang dari badan, badan persegi -> terbaca kardus,
+     leher cuma 6,7% tinggi total -> kepala seperti ditempel.
+     Sekarang mengikuti chibi 1:2:2 (kepala : badan : kaki):
+       kepala 108 · leher 34 · badan 190x96 (rasio 0.51) · kaki 180
+     Total 522, kepala 20,7% — turun dari 26%, jadi tidak lagi top-heavy. */
+  const feetY = -10, hipY = -190 - bob, shY = -380 - bob;
+  const headY = -468 - bob, HR = 54;
   const step = walking ? Math.sin(w) * 34 : 0;
   const lift = (ph: number) => (walking ? Math.max(0, Math.sin(ph)) * 14 : 0);
   const feet: [number, number][] = [[-22 - step, feetY - lift(w + Math.PI)], [22 + step, feetY - lift(w)]];
@@ -122,8 +129,8 @@ export const Figure: React.FC<FigureProps> = (p) => {
   const dark = p.coatDark ?? mix(p.coat, "#000000", 0.32);
   const blink = p.blink ?? 1;
   // bahu: lengan keluar dari ujung bahu, bukan dari tengah badan
-  const aL = limb(-44, shY + 12, (p.armL ?? -10) + armSwing, 128, p.elbowL ?? 0);
-  const aR = limb(44, shY + 12, (p.armR ?? 10) - armSwing, 128, p.elbowR ?? 0);
+  const aL = limb(-46, shY + 14, (p.armL ?? -10) + armSwing, 150, p.elbowL ?? 0);
+  const aR = limb(46, shY + 14, (p.armR ?? 10) - armSwing, 150, p.elbowR ?? 0);
   const hand = (x: number, y: number) => (
     <g>
       <ellipse cx={x} cy={y} rx={13} ry={14} fill="#fbfbf8" stroke={INK} strokeWidth={5} />
@@ -139,8 +146,8 @@ export const Figure: React.FC<FigureProps> = (p) => {
         const kx = hx + (fx - hx) * 0.45 + (k ? 4 : -4);
         return (
           <g key={k}>
-            <path d={`M ${hx},${hipY + 4} L ${kx},${(hipY + fy) / 2} L ${fx},${fy - 8}`}
-              stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={`M ${hx},${hipY + 6} L ${kx},${(hipY + fy) / 2} L ${fx},${fy - 8}`}
+              stroke={INK} strokeWidth={11} fill="none" strokeLinecap="round" strokeLinejoin="round" />
             <path d={`M ${fx - 20},${fy + 4} q -3,-18 16,-18 l 12,0 q 24,2 26,18 z`}
               fill="#fbfbf8" stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
           </g>
@@ -151,7 +158,7 @@ export const Figure: React.FC<FigureProps> = (p) => {
       {hand(aL.hx, aL.hy)}
       {/* badan: bahu miring, pinggang menyempit, ujung baju tidak kaku */}
       <path
-        d={`M -52,${shY} Q 0,${shY - 20} 52,${shY} L 46,${hipY - 6} Q 0,${hipY + 14} -46,${hipY - 6} Z`}
+        d={`M -48,${shY} Q 0,${shY - 22} 48,${shY} Q 46,${shY + 70} 42,${hipY - 4} Q 0,${hipY + 16} -42,${hipY - 4} Q -46,${shY + 70} -48,${shY} Z`}
         fill={coat} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
       {/* kerah */}
       {!p.labCoat && (
@@ -163,7 +170,7 @@ export const Figure: React.FC<FigureProps> = (p) => {
       {!p.labCoat && <path d={`M -30,${hipY - 46} l 20,0 M 10,${hipY - 46} l 20,0`} stroke={dark} strokeWidth={4} strokeLinecap="round" />}
       {p.scarf && <path d={`M -40,${shY - 4} Q 0,${shY + 20} 40,${shY - 4} L 36,${shY + 12} Q 0,${shY + 34} -36,${shY + 12} Z`} fill={p.scarf} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
       {/* LEHER: ini yang bikin kepala tidak lagi mengambang */}
-      <path d={`M -15,${shY + 2} L -15,${shY - 26} Q 0,${shY - 32} 15,${shY - 26} L 15,${shY + 2} Z`}
+      <path d={`M -17,${shY + 4} L -14,${shY - 30} Q 0,${shY - 36} 14,${shY - 30} L 17,${shY + 4} Z`}
         fill="#fbfbf8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       {/* kepala */}
       <g transform={`rotate(${p.headTilt ?? 0} 0 ${headY + 54})`}>

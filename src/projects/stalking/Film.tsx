@@ -191,7 +191,7 @@ const Scene: React.FC<{ f: number; b: Beat; k: number }> = ({ f, b, k }) => {
           <Figure
             key={i}
             {...tokoh(a.nama)}
-            x={a.x} y={1540 + (1 - enter) * 46} s={a.scale ?? 1.25}
+            x={a.x} y={1560 + (1 - enter) * 46} s={a.scale ?? 1.25}
             mood={a.mood}
             look={a.look ?? [0, 0]}
             blink={blinkAt(f, k * 7 + i)}
