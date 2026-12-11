@@ -222,7 +222,7 @@ const BEATS: Beat[] = [
     kartu: <KartuDM x={VW * 0.5} y={680} w={560} pesan="Pantainya di mana? Fotonya bagus, langitnya pas banget." nama="sinta" dari="aku" jam="19.12" /> },
 
   // 5 CARA BACA · kafe · MEDIUM · bima + sinta, dua chip hasil baca jawaban
-  // chip y 330/450 + camY 760 zoom 1.12 -> chip teratas di y≈278 (masih di bawah batas aman 230)
+  // chip y 380/500 + camY 760 zoom 1.12 -> chip teratas tepi atas y≈302 (aman, > 230)
   { from: 938, to: 1195, bg: "kafe", camFrom: 1.0, camTo: 1.12, camX: VW * 0.5, camY: 760,
     actors: [
       { nama: "bima", x: VW * 0.32, mood: "sly", look: [8, -2], armR: 30, scale: 1.7 },
@@ -230,8 +230,8 @@ const BEATS: Beat[] = [
     ],
     kartu: (
       <g>
-        <Chip x={VW * 0.5} y={330} teks="cerita lanjut" warna="#C9E4CF" ukuran={32} />
-        <Chip x={VW * 0.5} y={450} teks="jawab singkat" warna="#DDD6F3" ukuran={32} />
+        <Chip x={VW * 0.5} y={380} teks="cerita lanjut" warna="#C9E4CF" ukuran={32} />
+        <Chip x={VW * 0.5} y={500} teks="jawab singkat" warna="#DDD6F3" ukuran={32} />
       </g>
     ) },
 

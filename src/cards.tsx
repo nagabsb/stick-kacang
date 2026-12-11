@@ -198,9 +198,11 @@ export const Plakat: React.FC<{
   const [bg, fg] = GAYA[gaya] ?? GAYA.hitam;
   const baris = maks ? bungkus(teks, maks) : [teks];
   const panjang = Math.max(...baris.map((b) => b.length));
+  // huruf KAPITAL bold Inter ~0,66 em; faktor 0,56 membuat teks meluber keluar kotak
+  const LEBAR_HURUF = 0.66;
   // teks panjang: kecilkan ukuran supaya tetap masuk layar 1080
-  const uk = Math.min(ukuran, (1080 * 0.86) / (panjang * 0.56 + 1.6));
-  const w = panjang * uk * 0.56 + uk * 0.9;
+  const uk = Math.min(ukuran, (1080 * 0.86) / (panjang * LEBAR_HURUF + 1.6));
+  const w = panjang * uk * LEBAR_HURUF + uk * 0.9;
   const h = uk * 1.4 * baris.length;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`}>
