@@ -1,0 +1,119 @@
+name: Render stick figure
+
+# Cara pakai:
+#   1) Otomatis: push perubahan di src/projects/<nama>/ atau public/projects/<nama>/
+#   2) Manual: Actions -> "Render stick figure" -> Run workflow -> isi nama proyek
+#   Hasil: Artifacts -> <nama>-mp4
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'public/**'
+  workflow_dispatch:
+    inputs:
+      proyek:
+        description: 'Nama folder di src/projects/ (kosong = semua)'
+        required: false
+        default: ''
+
+jobs:
+  daftar:
+    runs-on: ubuntu-latest
+    outputs:
+      proyek: ${{ steps.cari.outputs.proyek }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: cari
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_PROYEK: ${{ github.event.inputs.proyek }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          semua() { ls -d src/projects/*/ 2>/dev/null | xargs -n1 basename | tr '\n' ' '; }
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ -n "$IN_PROYEK" ]; then LIST="$IN_PROYEK"; else LIST="$(semua)"; fi
+          else
+            CHANGED="$(git diff --name-only "$BEFORE" "$SHA" 2>/dev/null || true)"
+            if [ -z "$CHANGED" ] || echo "$CHANGED" | grep -qE '^src/(kit\.tsx|projects/[^/]+/(Film|index|entry)\.tsx)$'; then
+              LIST="$(semua)"
+            else
+              LIST="$(echo "$CHANGED" | grep -E '^src/projects/|^public/projects/' | cut -d/ -f3 | sort -u | tr '\n' ' ')"
+            fi
+          fi
+          JSON=$(python3 - "$LIST" <<'PY'
+          import json, os, sys
+          print(json.dumps([x for x in sys.argv[1].split() if os.path.isfile(f"src/projects/{x}/entry.tsx")]))
+          PY
+          )
+          echo "proyek=$JSON" >> "$GITHUB_OUTPUT"
+          echo "Akan dirender: $JSON"
+
+  render:
+    needs: daftar
+    if: needs.daftar.outputs.proyek != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        proyek: ${{ fromJson(needs.daftar.outputs.proyek) }}
+    env:
+      PROYEK: ${{ matrix.proyek }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Pasang dependensi
+        run: npm ci || npm install
+
+      - name: Pasang Chrome + ffmpeg
+        shell: bash
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          npx remotion browser ensure
+          ffmpeg -version | head -1
+
+      - name: Cek adegan (1 frame tiap 10 detik)
+        shell: bash
+        run: |
+          mkdir -p cek
+          npx remotion still "src/projects/$PROYEK/entry.tsx" "$PROYEK-FILM" "cek/f0.png" --frame=60 --scale=0.4
+          echo "frame uji ok"
+
+      - name: Render MP4
+        shell: bash
+        run: |
+          mkdir -p out
+          npx remotion render "src/projects/$PROYEK/entry.tsx" "$PROYEK-FILM" "out/$PROYEK.mp4" \
+            --codec=h264 --pixel-format=yuv420p --crf=20 --concurrency=2
+
+      - name: Pastikan yuv420p (syarat Instagram)
+        shell: bash
+        run: |
+          f="out/$PROYEK.mp4"
+          pix=$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of default=nw=1:nk=1 "$f")
+          echo "pix_fmt=$pix"
+          if [ "$pix" != "yuv420p" ]; then
+            ffmpeg -y -loglevel error -i "$f" -vf "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p" \
+              -pix_fmt yuv420p -profile:v high -level 4.0 -color_range tv -colorspace bt709 -c:a copy "out/fix.mp4"
+            mv "out/fix.mp4" "$f"
+            echo "dikonversi ke yuv420p"
+          fi
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,pix_fmt -of default=nw=1 "$f"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.proyek }}-mp4
+          path: |
+            out/${{ matrix.proyek }}.mp4
+            cek/f0.png
+          retention-days: 14
