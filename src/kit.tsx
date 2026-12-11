@@ -61,7 +61,7 @@ export type FigureProps = {
   elbowL?: number; elbowR?: number; // extra bend at the elbow (degrees)
   mood?: Mood; look?: [number, number]; blink?: number; // look: eye offset in px; blink 1 = open
   sweat?: number;           // 0..1
-  hair?: "tuft" | "bun" | "none"; hairColor?: string;
+  hair?: "tuft" | "bun" | "none" | "long" | "bob" | "ponytail"; hairColor?: string;
   glasses?: boolean; scarf?: string; labCoat?: boolean;
   headTilt?: number; bob?: number;
   holdR?: React.ReactNode;  // drawn at the right (front) hand, in hand-local space
@@ -167,11 +167,33 @@ export const Figure: React.FC<FigureProps> = (p) => {
         fill="#fbfbf8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       {/* kepala */}
       <g transform={`rotate(${p.headTilt ?? 0} 0 ${headY + 54})`}>
+        {/* rambut BELAKANG (cewek berambut panjang) digambar dulu supaya kepala menutupinya */}
+        {p.hair === "long" && (
+          <path d={`M ${-HR - 6},${headY - 26} Q ${-HR - 16},${headY + 130} ${-HR + 14},${headY + 210} L ${HR - 14},${headY + 210} Q ${HR + 16},${headY + 130} ${HR + 6},${headY - 26} Z`}
+            fill={p.hairColor ?? "#4a3324"} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+        )}
         {p.hair === "bun" && <circle cx={0} cy={headY - HR - 6} r={23} fill={p.hairColor ?? "#b9b6b0"} stroke={INK} strokeWidth={LINE} />}
         <circle cx={0} cy={headY} r={HR} fill="#fbfbf8" stroke={INK} strokeWidth={LINE} />
+        {/* poni / atas kepala */}
         {p.hair === "bun" && (
           <path d={`M ${-HR + 3},${headY - 10} Q ${-HR + 6},${headY - HR - 4} 0,${headY - HR - 2} Q ${HR - 6},${headY - HR - 4} ${HR - 3},${headY - 10} Q 26,${headY - 34} 0,${headY - 34} Q -26,${headY - 34} ${-HR + 3},${headY - 10} Z`}
             fill={p.hairColor ?? "#b9b6b0"} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+        )}
+        {p.hair === "long" && (
+          <path d={`M ${-HR + 2},${headY - 4} Q ${-HR + 4},${headY - HR - 8} 0,${headY - HR - 6} Q ${HR - 4},${headY - HR - 8} ${HR - 2},${headY - 4} Q ${HR * 0.5},${headY - 30} 12,${headY - 26} Q ${-HR * 0.5},${headY - 30} ${-HR + 2},${headY - 4} Z`}
+            fill={p.hairColor ?? "#4a3324"} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+        )}
+        {p.hair === "bob" && (
+          <path d={`M ${-HR - 4},${headY + 22} Q ${-HR - 8},${headY - HR - 6} 0,${headY - HR - 6} Q ${HR + 8},${headY - HR - 6} ${HR + 4},${headY + 22} Q ${HR - 6},${headY - 22} 10,${headY - 26} Q ${-HR + 6},${headY - 22} ${-HR - 4},${headY + 22} Z`}
+            fill={p.hairColor ?? "#4a3324"} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+        )}
+        {p.hair === "ponytail" && (
+          <g>
+            <path d={`M ${HR - 4},${headY - 30} Q ${HR + 54},${headY + 20} ${HR + 30},${headY + 96} Q ${HR + 4},${headY + 40} ${HR - 10},${headY - 6} Z`}
+              fill={p.hairColor ?? "#4a3324"} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+            <path d={`M ${-HR + 2},${headY - 4} Q ${-HR + 4},${headY - HR - 8} 0,${headY - HR - 6} Q ${HR - 4},${headY - HR - 8} ${HR - 2},${headY - 4} Q ${HR * 0.4},${headY - 30} 10,${headY - 26} Q ${-HR * 0.5},${headY - 30} ${-HR + 2},${headY - 4} Z`}
+              fill={p.hairColor ?? "#4a3324"} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+          </g>
         )}
         {(p.hair ?? "tuft") === "tuft" && (
           <path d={`M -9,${headY - HR + 4} q 2,-23 20,-21 q -15,5 -7,19`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
