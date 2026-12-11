@@ -1,0 +1,55 @@
+name: Cek still (verifikasi visual)
+
+# Workflow bantu: render BEBERAPA FRAME saja (PNG), bukan video.
+# Dipakai untuk memeriksa tata letak kartu/subtitle sebelum render penuh.
+# Tidak menyentuh render.yml dan tidak memengaruhi proyek lain.
+
+on:
+  workflow_dispatch:
+    inputs:
+      proyek:
+        description: 'Folder di src/projects/'
+        required: true
+        default: 'muji-makasih-obrolan-mati'
+      frames:
+        description: 'Daftar frame, pisah koma'
+        required: true
+        default: '230,260,300,340,380,430,470'
+
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pasang dependensi
+        shell: bash
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.15.4 --activate
+          pnpm install --config.confirmModulesPurge=false
+          test -x node_modules/.bin/remotion
+
+      - name: Render still
+        shell: bash
+        env:
+          PROYEK: ${{ github.event.inputs.proyek }}
+          FRAMES: ${{ github.event.inputs.frames }}
+        run: |
+          mkdir -p cek
+          for n in $(echo "$FRAMES" | tr ',' ' '); do
+            echo "frame $n"
+            node_modules/.bin/remotion still "src/projects/$PROYEK/entry.tsx" "$PROYEK-FILM" "cek/f$n.png" --frame=$n --scale=1.0
+          done
+          ls -la cek
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cek-still
+          path: cek/*.png
+          retention-days: 3

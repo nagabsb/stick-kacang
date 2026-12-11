@@ -1,7 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, Sequence } from "remotion";
 import { Captions, Figure, Grain, VH, VW, blinkAt, clamp01, eio, eout, lerp, ramp } from "../../kit";
-import { KartuChat, KartuDM, Chip, Plakat } from "../../cards";
+import { KartuDM, Chip, Plakat } from "../../cards";
+import { KartuObrolan } from "./ChatAlur";
 import { tokoh } from "../../tokoh";
 import { CHUNKS, VOICE_END, WORDS } from "./words";
 
@@ -12,7 +13,7 @@ export const FILM_FRAMES = VOICE_END + 30;
 
    Pemetaan 8 klip VO -> 8 bagian naskah (satu bagian = satu adegan):
    1 HOOK      kamar   raka         close 2.6  worried  ponsel    (vo-01, f15)
-   2 GEJALA    cermin  raka          med 2.0   sad      KartuChat (vo-02, f211)
+   2 GEJALA    cermin  raka          med 2.0   sad      KartuObrolan (vo-02, f211)
    3 JANJI     halte   dimas         med 2.0   happy    isyarat   (vo-03, f511)
    4 ALAT      taman   raka+sinta    wide 1.2  neutral  KartuDM   (vo-04, f684)
    5 CARA BACA kafe    bima+sinta    med 1.9   sly      Chip x2   (vo-05, f938)
@@ -203,11 +204,22 @@ const BEATS: Beat[] = [
   { from: 0, to: 211, bg: "kamar", camFrom: 1.0, camTo: 2.15, camY: 100,
     actors: [{ nama: "raka", x: VW * 0.5, mood: "worried", look: [4, 8], armR: 42, hold: <Phone />, scale: 2.6 }] },
 
-  // 2 GEJALA · cermin · MEDIUM · raka + kartu chat "Kamu cantik. / Makasih."
-  // zoom dibatasi 1.12: kartu w=580 di x=0.66 -> tepi kanan 1059 setelah zoom (tidak terpotong)
-  { from: 211, to: 511, bg: "cermin", camFrom: 1.0, camTo: 1.12, camX: VW * 0.5, camY: 700,
-    actors: [{ nama: "raka", x: VW * 0.3, mood: "sad", look: [6, 6], armR: 38, hold: <Phone glow={0.6} />, scale: 2.0 }],
-    kartu: <KartuChat x={VW * 0.66} y={470} w={580} pesan="Kamu cantik. Makasih. Kamu beda. Makasih." nama="sinta" dari="aku" /> },
+  // 2 GEJALA · cermin · MEDIUM · raka + kartu obrolan dua putaran (Raka kanan, Sinta kiri)
+  // Hitungan (zoom 1.06, camY 700, camX 540): kartu x=560 w=520 h=720 y=690
+  //   tepi atas 330 -> y'=308 (aman > 230) · tepi kanan 820 -> x'=837 (margin 243 > 230)
+  //   raka x=146 s=1.9 -> badan 45..247, tidak menimpa kartu (kiri kartu 286 setelah zoom)
+  { from: 211, to: 511, bg: "cermin", camFrom: 1.0, camTo: 1.06, camX: VW * 0.5, camY: 700,
+    actors: [{ nama: "raka", x: VW * 0.1435, mood: "sad", look: [7, 6], armR: 38, hold: <Phone glow={0.6} />, scale: 1.85 }],
+    kartu: (
+      <KartuObrolan x={VW * 0.5185} y={690} w={520} h={760} jam="20.14"
+        pesan={[
+          { dari: "raka", teks: "Kamu cantik.", jam: "20.12", frame: 214 },
+          { dari: "sinta", teks: "Makasih.", jam: "20.12", frame: 242 },
+          { dari: "raka", teks: "Kamu beda.", jam: "20.13", frame: 273 },
+          { dari: "sinta", teks: "Makasih.", jam: "20.13", frame: 309 },
+        ]}
+        ketik={[338, 434]} />
+    ) },
 
   // 3 JANJI · halte · MEDIUM · dimas angkat tangan memberi isyarat
   { from: 511, to: 684, bg: "halte", camFrom: 1.0, camTo: 1.3, camX: VW * 0.55, camY: 700,
