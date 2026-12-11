@@ -74,13 +74,15 @@ jobs:
       - name: Pasang dependensi
         run: npm ci || npm install
 
-      - name: Pasang Chrome + ffmpeg
+      - name: Pasang ffmpeg
         shell: bash
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg
-          npx remotion browser ensure
           ffmpeg -version | head -1
+          # Remotion mengunduh Chrome Headless Shell sendiri saat render pertama;
+          # `npx remotion browser ensure` tidak ada di 4.0.534.
+          npx remotion versions
 
       - name: Cek adegan (1 frame tiap 10 detik)
         shell: bash
