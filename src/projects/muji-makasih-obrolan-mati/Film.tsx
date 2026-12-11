@@ -205,11 +205,12 @@ const BEATS: Beat[] = [
     actors: [{ nama: "raka", x: VW * 0.5, mood: "worried", look: [4, 8], armR: 42, hold: <Phone />, scale: 2.6 }] },
 
   // 2 GEJALA · cermin · MEDIUM · raka + kartu obrolan dua putaran (Raka kanan, Sinta kiri)
-  // Hitungan (zoom 1.06, camY 700, camX 540): kartu x=560 w=520 h=720 y=690
-  //   tepi atas 330 -> y'=308 (aman > 230) · tepi kanan 820 -> x'=837 (margin 243 > 230)
-  //   raka x=146 s=1.9 -> badan 45..247, tidak menimpa kartu (kiri kartu 286 setelah zoom)
+  // Hitungan (zoom 1.06, camY 700, camX 540): kartu x=560 w=520 h=760 y=690
+  //   tepi atas 330 -> y'=307 (aman > 230) · tepi kanan 820 -> x'=837 (margin 243 > 230)
+  //   raka x=155 s=1.85 -> badan 72..238 (tangan di ~256 saat armR 12); kartu mulai di 300,
+  //   jadi tangan + ponsel tetap di KIRI tepi kartu dan tidak tertelan kartu.
   { from: 211, to: 511, bg: "cermin", camFrom: 1.0, camTo: 1.06, camX: VW * 0.5, camY: 700,
-    actors: [{ nama: "raka", x: VW * 0.1435, mood: "sad", look: [7, 6], armR: 38, hold: <Phone glow={0.6} />, scale: 1.85 }],
+    actors: [{ nama: "raka", x: VW * 0.1435, mood: "sad", look: [7, 6], armR: 12, elbowR: -8, hold: <Phone glow={0.6} />, scale: 1.85 }],
     kartu: (
       <KartuObrolan x={VW * 0.5185} y={690} w={520} h={760} jam="20.14"
         pesan={[
@@ -218,7 +219,7 @@ const BEATS: Beat[] = [
           { dari: "raka", teks: "Kamu beda.", jam: "20.13", frame: 273 },
           { dari: "sinta", teks: "Makasih.", jam: "20.13", frame: 309 },
         ]}
-        ketik={[338, 434]} />
+        ketik={[336, 470]} />
     ) },
 
   // 3 JANJI · halte · MEDIUM · dimas angkat tangan memberi isyarat
