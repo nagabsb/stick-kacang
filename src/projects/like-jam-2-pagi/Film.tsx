@@ -1,0 +1,261 @@
+import React from "react";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame, Sequence } from "remotion";
+import { Captions, Figure, Grain, VH, VW, blinkAt, clamp01, eio, eout, lerp, ramp } from "../../kit";
+import { KartuChat, Chip, Plakat } from "../../cards";
+import { tokoh } from "../../tokoh";
+import { CHUNKS, VOICE_END, WORDS } from "./words";
+
+export const FILM_FRAMES = VOICE_END + 66;
+
+/* ============================================================
+   "LIKE JAM 2 PAGI" — script dari sosmed, gaya stick figure.
+
+   Pemetaan naskah -> adegan (satu kalimat VO = satu adegan):
+   1 HOOK      kamar   raka        close 2.6  worried   (t0 0)
+   2 GEJALA    cermin  raka        med 2.0    sad       KartuChat
+   3 JANJI     kafe    sinta       med 2.0    happy
+   4 ALAT      taman   bima+sinta  wide 1.2   neutral   Plakat
+   5 CARA BACA halte   dimas       med 2.0    sly       Chip x3
+   6 LARANGAN  atap    arya        wide 1.0   sad
+   7 INSIGHT   kamar   raka        close 2.6  neutral
+   8 CTA       halte   nadia       wide 1.2   happy     Plakat
+
+   Latar berurutan: kamar · cermin · kafe · taman · halte · atap · kamar · halte
+   -> 6 latar unik, 0 pasangan berdampingan yang kembar.
+   ============================================================ */
+
+const INK2 = "#16161d";
+
+type Mood = "neutral" | "worried" | "sly" | "happy" | "surprised" | "sad";
+
+/* ---------- latar ---------- */
+type BgProps = { f: number };
+const Base: React.FC<{ children: React.ReactNode; sky: string; floor: string; ground: number; f: number }> =
+  ({ children, sky, floor, ground, f }) => {
+    const fl = 0.95 + Math.sin(f * 0.19) * 0.04 + Math.sin(f * 0.07) * 0.02;
+    return (
+      <g>
+        <rect width={VW} height={VH} fill={sky} />
+        {children}
+        <rect y={ground} width={VW} height={VH - ground} fill={floor} />
+        <rect y={ground} width={VW} height={4} fill="#2a3350" opacity={0.9} />
+        <ellipse cx={VW / 2} cy={ground + 54} rx={300} ry={46} fill="#ffeec8" opacity={0.06 * fl} />
+        <Grain id={`g${ground}`} opacity={0.05} />
+      </g>
+    );
+  };
+
+const Kamar: React.FC<BgProps> = ({ f }) => (
+  <Base sky="#101728" floor="#0a0f1c" ground={1500} f={f}>
+    <rect y={160} width={VW} height={1340} fill="#18203a" />
+    <rect x={90} y={300} width={330} height={430} fill="#0d1428" stroke="#2a3350" strokeWidth={6} />
+    <circle cx={250} cy={430} r={52} fill="#ffeec8" opacity={0.85} />
+    <circle cx={250} cy={430} r={130} fill="#ffeec8" opacity={0.1} />
+    {[[160, 360], [340, 420], [200, 620], [380, 300], [130, 520]].map(([x, y], i) => (
+      <circle key={i} cx={x} cy={y} r={2.6} fill="#fff" opacity={0.6} />
+    ))}
+    <rect x={790} y={1030} width={180} height={470} fill="#141b30" stroke="#2a3350" strokeWidth={5} />
+    <rect x={830} y={940} width={100} height={92} fill="#ffd36b" opacity={0.9} />
+    <circle cx={880} cy={986} r={210} fill="#ffd36b" opacity={0.1} />
+  </Base>
+);
+
+const Cermin: React.FC<BgProps> = ({ f }) => (
+  <Base sky="#0f1a20" floor="#0a1418" ground={1520} f={f}>
+    <rect y={160} width={VW} height={1360} fill="#16262c" />
+    {Array.from({ length: 12 }).map((_, i) => (
+      <rect key={i} x={(i % 4) * 270} y={160 + Math.floor(i / 4) * 300} width={268} height={298}
+        fill="none" stroke="#22363e" strokeWidth={3} />
+    ))}
+    <rect x={230} y={300} width={620} height={720} rx={14} fill="#0b1a22" stroke="#31474f" strokeWidth={8} />
+    <rect x={250} y={320} width={580} height={680} rx={10} fill="#1d3a44" opacity={0.55} />
+    <rect x={250} y={320} width={190} height={680} rx={10} fill="#8fd0ff" opacity={0.06} />
+    <rect x={330} y={1060} width={420} height={40} fill="#243840" />
+  </Base>
+);
+
+const Kafe: React.FC<BgProps> = ({ f }) => (
+  <Base sky="#150f1c" floor="#0d0912" ground={1490} f={f}>
+    <rect y={160} width={VW} height={1330} fill="#241a2c" />
+    <rect x={60} y={280} width={420} height={520} fill="#0f1424" stroke="#33253f" strokeWidth={7} />
+    <rect x={90} y={310} width={360} height={460} fill="#1a2740" />
+    {[0, 1, 2].map((i) => (
+      <g key={i}>
+        <rect x={150 + i * 260} y={-40} width={7} height={280} fill="#3a2c48" />
+        <path d={`M ${118 + i * 260},240 L ${196 + i * 260},240 L ${176 + i * 260},180 L ${138 + i * 260},180 Z`} fill="#ffd36b" opacity={0.85} />
+        <circle cx={157 + i * 260} cy={230} r={150} fill="#ffd36b" opacity={0.09} />
+      </g>
+    ))}
+    <rect x={0} y={1160} width={VW} height={44} rx={8} fill="#3d2a20" />
+  </Base>
+);
+
+const Taman: React.FC<BgProps> = ({ f }) => (
+  <Base sky="#0c1520" floor="#08100c" ground={1520} f={f}>
+    <rect y={160} width={VW} height={1360} fill="#132030" />
+    {[[-30, 1.15], [300, 0.85], [880, 1.0]].map(([x, s], i) => (
+      <g key={i} transform={`translate(${x} 1200) scale(${s})`}>
+        <rect x={-16} y={-260} width={32} height={280} fill="#14251c" />
+        <ellipse cx={0} cy={-330} rx={150} ry={120} fill="#16281e" />
+      </g>
+    ))}
+    <rect x={690} y={620} width={9} height={880} fill="#2a3350" />
+    <circle cx={694} cy={600} r={38} fill="#ffeec8" opacity={0.9} />
+    <circle cx={694} cy={600} r={200} fill="#ffeec8" opacity={0.1} />
+    <rect x={330} y={1330} width={420} height={34} rx={6} fill="#2f2a26" />
+  </Base>
+);
+
+const Halte: React.FC<BgProps> = ({ f }) => (
+  <Base sky="#0b1119" floor="#080c11" ground={1540} f={f}>
+    <rect y={160} width={VW} height={1380} fill="#141a22" />
+    {Array.from({ length: 9 }).map((_, r) =>
+      Array.from({ length: 7 }).map((__, c) => (
+        <rect key={`${r}-${c}`} x={c * 170 - (r % 2) * 85} y={200 + r * 120} width={158} height={108}
+          fill="none" stroke="#1c242e" strokeWidth={3} />
+      ))
+    )}
+    <rect x={760} y={540} width={10} height={1000} fill="#242c38" />
+    <circle cx={765} cy={520} r={42} fill="#cfe4ff" opacity={0.9} />
+    <circle cx={765} cy={520} r={230} fill="#cfe4ff" opacity={0.1} />
+  </Base>
+);
+
+const Atap: React.FC<BgProps> = ({ f }) => (
+  <Base sky="#080d1c" floor="#0a0f18" ground={1530} f={f}>
+    {Array.from({ length: 26 }).map((_, i) => (
+      <circle key={i} cx={(i * 137) % VW} cy={200 + ((i * 91) % 700)} r={1.8 + (i % 3)}
+        fill="#fff" opacity={0.5 + (i % 4) * 0.12} />
+    ))}
+    <circle cx={820} cy={330} r={70} fill="#f4f0dc" opacity={0.92} />
+    <circle cx={820} cy={330} r={190} fill="#f4f0dc" opacity={0.08} />
+    {[[0, 700], [180, 620], [420, 760], [580, 660], [790, 720], [980, 640]].map(([x, y], i) => (
+      <rect key={i} x={x} y={y} width={150} height={1530 - y} fill="#111a2c" />
+    ))}
+  </Base>
+);
+
+const BGS: Record<string, React.FC<BgProps>> = { kamar: Kamar, cermin: Cermin, kafe: Kafe, taman: Taman, halte: Halte, atap: Atap };
+
+/* ---------- properti ---------- */
+const Phone: React.FC<{ glow?: number }> = ({ glow = 1 }) => (
+  <g>
+    <rect x={-26} y={-44} width={52} height={88} rx={9} fill="#141a2a" stroke={INK2} strokeWidth={6} />
+    <rect x={-19} y={-37} width={38} height={74} rx={5} fill="#8fd0ff" opacity={glow} />
+  </g>
+);
+
+/* ---------- adegan ---------- */
+type Actor = {
+  nama: string; x: number; mood: Mood; look?: [number, number];
+  armR?: number; armL?: number; headTilt?: number; sweat?: number;
+  scale?: number; facing?: 1 | -1; hold?: React.ReactNode; glasses?: boolean;
+};
+type Beat = {
+  from: number; to: number; bg: string;
+  camFrom: number; camTo: number; camX?: number; camY?: number;
+  actors: Actor[]; kartu?: React.ReactNode; prop?: React.ReactNode;
+};
+
+const Scene: React.FC<{ f: number; b: Beat; k: number }> = ({ f, b, k }) => {
+  const p = ramp(f, b.from, b.to);
+  const cam = lerp(b.camFrom, b.camTo, eio(p));
+  const Bg = BGS[b.bg];
+  const cx = b.camX ?? VW / 2, cy = b.camY ?? VH * 0.55;
+  return (
+    <g transform={`translate(${cx} ${cy}) scale(${cam}) translate(${-cx} ${-cy})`}>
+      <Bg f={f} />
+      {b.prop}
+      {b.actors.map((a, i) => {
+        const enter = eout(ramp(f, b.from + i * 4, b.from + 16 + i * 4));
+        return (
+          <Figure
+            key={i}
+            {...tokoh(a.nama)}
+            x={a.x} y={1560 + (1 - enter) * 46} s={a.scale ?? 1.25}
+            mood={a.mood}
+            look={a.look ?? [0, 0]}
+            blink={blinkAt(f, k * 7 + i)}
+            armR={a.armR} armL={a.armL}
+            headTilt={a.headTilt}
+            sweat={a.sweat}
+            glasses={a.glasses}
+            holdR={a.hold}
+            facing={a.facing ?? 1}
+          />
+        );
+      })}
+      {b.kartu}
+    </g>
+  );
+};
+
+/* batas adegan diambil dari alignment VO (lihat scripts/words_like.py):
+   vo-01 0.00 · vo-02 6.15 · vo-03 14.29 · vo-04 21.22 · vo-05 29.51
+   vo-06 39.32 · vo-07 45.55 · vo-08 49.45 · VOICE_END 1657 frame */
+const BEATS: Beat[] = [
+  // 1 HOOK · kamar · CLOSE 2.6 · kamera push-in
+  { from: 0, to: 176, bg: "kamar", camFrom: 1.0, camTo: 1.35, camY: 620,
+    actors: [{ nama: "raka", x: VW * 0.5, mood: "worried", look: [4, 8], armR: 42, hold: <Phone />, scale: 2.6 }] },
+
+  // 2 GEJALA · cermin · medium · kartu chat "wih" (zoom kecil supaya kartu tidak keluar layar)
+  { from: 176, to: 415, bg: "cermin", camFrom: 1.0, camTo: 1.12, camX: VW * 0.42, camY: 780,
+    actors: [{ nama: "raka", x: VW * 0.3, mood: "sad", look: [6, 6], armR: 38, hold: <Phone glow={0.6} />, scale: 2.0 }],
+    kartu: <KartuChat x={VW * 0.68} y={VH * 0.28} w={680} pesan="wih" nama="sinta" dari="aku" /> },
+
+  // 3 JANJI · kafe · medium · cewek di kanan
+  { from: 415, to: 623, bg: "kafe", camFrom: 1.0, camTo: 1.28, camY: 760,
+    actors: [{ nama: "sinta", x: VW * 0.66, mood: "happy", look: [-6, 0], armR: -34, scale: 2.0, facing: -1 }] },
+
+  // 4 ALAT · taman · WIDE · dua tokoh · plakat kalimat contoh
+  { from: 623, to: 872, bg: "taman", camFrom: 1.0, camTo: 1.16, camY: 720,
+    actors: [
+      { nama: "bima", x: VW * 0.3, mood: "neutral", look: [6, 0], armR: 30, scale: 1.2 },
+      { nama: "sinta", x: VW * 0.68, mood: "happy", look: [-6, 0], armR: -26, scale: 1.2, facing: -1 },
+    ],
+    kartu: <Plakat x={VW * 0.5} y={380} teks="Eh foto lo yang di pantai itu kapan? Keren." gaya="putih" ukuran={62} maks={18} rot={-3} /> },
+
+  // 5 CARA BACA · halte · medium · tiga chip
+  { from: 872, to: 1166, bg: "halte", camFrom: 1.22, camTo: 1.0, camX: VW * 0.4, camY: 800,
+    actors: [{ nama: "dimas", x: VW * 0.32, mood: "sly", look: [8, -2], armR: -46, scale: 2.0 }],
+    kartu: (
+      <g>
+        <Chip x={VW * 0.74} y={600} teks="cerita panjang" warna="#C9E4CF" ukuran={34} />
+        <Chip x={VW * 0.76} y={716} teks="bales lama ya" warna="#FBD3C6" ukuran={34} />
+        <Chip x={VW * 0.7} y={832} teks="diem" warna="#DDD6F3" ukuran={34} />
+      </g>
+    ) },
+
+  // 6 LARANGAN · atap · WIDE · sendirian
+  { from: 1166, to: 1350, bg: "atap", camFrom: 1.24, camTo: 1.0, camY: 700,
+    actors: [{ nama: "arya", x: VW * 0.5, mood: "sad", look: [0, 10], armR: 20, scale: 1.0 }] },
+
+  // 7 INSIGHT · kamar · CLOSE 2.6 · kamera push-in
+  { from: 1350, to: 1470, bg: "kamar", camFrom: 1.0, camTo: 1.35, camY: 620,
+    actors: [{ nama: "raka", x: VW * 0.5, mood: "neutral", look: [0, -6], scale: 2.6 }] },
+
+  // 8 CTA · halte · WIDE · plakat SIMPEN
+  { from: 1470, to: FILM_FRAMES, bg: "halte", camFrom: 1.0, camTo: 1.18, camY: 720,
+    actors: [{ nama: "nadia", x: VW * 0.6, mood: "happy", look: [-6, 0], armR: -44, scale: 1.2, facing: -1 }],
+    kartu: <Plakat x={VW * 0.5} y={400} teks="SIMPEN" gaya="pink" ukuran={100} rot={-5} /> },
+];
+
+export const LikeJamFilm: React.FC = () => {
+  const f = useCurrentFrame();
+  const idx = BEATS.findIndex((x) => f >= x.from && f < x.to);
+  const k = idx < 0 ? BEATS.length - 1 : idx;
+  const b = BEATS[k];
+  const edge = clamp01(ramp(f, b.from, b.from + 6));
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#101728" }}>
+      <svg width={VW} height={VH} viewBox={`0 0 ${VW} ${VH}`}>
+        <Scene f={f} b={b} k={k} />
+        <rect width={VW} height={VH} fill="#000" opacity={(1 - edge) * 0.3} />
+      </svg>
+      <Captions f={f} words={WORDS} chunks={CHUNKS} y={1640} />
+      <Sequence from={15} durationInFrames={FILM_FRAMES - 15}>
+        <Audio src={staticFile("projects/like-jam-2-pagi/narration.wav")} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};

@@ -193,18 +193,24 @@ const GAYA: Record<string, [string, string]> = {
 };
 export const Plakat: React.FC<{
   x: number; y: number; teks: string; gaya?: keyof typeof GAYA | string; ukuran?: number;
-  rot?: number; scale?: number;
-}> = ({ x, y, teks, gaya = "hitam", ukuran = 88, rot = -4, scale = 1 }) => {
+  rot?: number; scale?: number; maks?: number;
+}> = ({ x, y, teks, gaya = "hitam", ukuran = 88, rot = -4, scale = 1, maks }) => {
   const [bg, fg] = GAYA[gaya] ?? GAYA.hitam;
-  const w = teks.length * ukuran * 0.56 + ukuran * 0.9;
-  const h = ukuran * 1.4;
+  const baris = maks ? bungkus(teks, maks) : [teks];
+  const panjang = Math.max(...baris.map((b) => b.length));
+  // teks panjang: kecilkan ukuran supaya tetap masuk layar 1080
+  const uk = Math.min(ukuran, (1080 * 0.86) / (panjang * 0.56 + 1.6));
+  const w = panjang * uk * 0.56 + uk * 0.9;
+  const h = uk * 1.4 * baris.length;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`}>
       <rect x={-w / 2 + 8} y={-h / 2 + 10} width={w} height={h} rx={8} fill="#0a0a28" opacity={0.32} />
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={8} fill={bg}
         stroke={gaya === "garis" ? "#FF2E93" : "none"} strokeWidth={gaya === "garis" ? 7 : 0} />
-      <text x={0} y={ukuran * 0.34} textAnchor="middle" fontFamily={FONT} fontWeight={900}
-        fontSize={ukuran} fill={fg}>{teks}</text>
+      {baris.map((b, i) => (
+        <text key={i} x={0} y={-h / 2 + uk * 1.05 + i * uk * 1.4} textAnchor="middle" fontFamily={FONT}
+          fontWeight={900} fontSize={uk} fill={fg}>{b}</text>
+      ))}
     </g>
   );
 };
