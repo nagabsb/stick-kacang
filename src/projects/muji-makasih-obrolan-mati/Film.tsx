@@ -207,10 +207,11 @@ const BEATS: Beat[] = [
   // 2 GEJALA · cermin · MEDIUM · raka + kartu obrolan dua putaran (Raka kanan, Sinta kiri)
   // Hitungan (zoom 1.06, camY 700, camX 540): kartu x=560 w=520 h=760 y=690
   //   tepi atas 330 -> y'=307 (aman > 230) · tepi kanan 820 -> x'=837 (margin 243 > 230)
-  //   raka x=155 s=1.85 -> badan 72..238 (tangan di ~256 saat armR 12); kartu mulai di 300,
-  //   jadi tangan + ponsel tetap di KIRI tepi kartu dan tidak tertelan kartu.
+  //   raka x=130 s=1.75: badan 56..204, tangan (armR 12) di x≈248, ponsel 202..293
+  //   -> seluruh ponsel + tangan masih di KIRI tepi kartu (300), tidak tertelan kartu.
+  //   kepala y 741 -> y'=743 (r≈100) · kaki 1542 -> y'=1593 (di atas subtitle 1710)
   { from: 211, to: 511, bg: "cermin", camFrom: 1.0, camTo: 1.06, camX: VW * 0.5, camY: 700,
-    actors: [{ nama: "raka", x: VW * 0.1435, mood: "sad", look: [7, 6], armR: 12, elbowR: -8, hold: <Phone glow={0.6} />, scale: 1.85 }],
+    actors: [{ nama: "raka", x: VW * 0.12, mood: "sad", look: [7, 6], armR: 12, elbowR: -8, hold: <Phone glow={0.6} />, scale: 1.75 }],
     kartu: (
       <KartuObrolan x={VW * 0.5185} y={690} w={520} h={760} jam="20.14"
         pesan={[
@@ -219,7 +220,7 @@ const BEATS: Beat[] = [
           { dari: "raka", teks: "Kamu beda.", jam: "20.13", frame: 273 },
           { dari: "sinta", teks: "Makasih.", jam: "20.13", frame: 309 },
         ]}
-        ketik={[336, 470]} />
+        ketik={[336, 511]} />
     ) },
 
   // 3 JANJI · halte · MEDIUM · dimas angkat tangan memberi isyarat
