@@ -1,0 +1,97 @@
+[
+ {
+  "nama": "vo-01",
+  "mulai": 0.0,
+  "durasi": 4.362
+ },
+ {
+  "nama": "vo-02",
+  "mulai": 4.482,
+  "durasi": 2.769
+ },
+ {
+  "nama": "vo-03",
+  "mulai": 7.371,
+  "durasi": 3.396
+ },
+ {
+  "nama": "vo-04",
+  "mulai": 10.887,
+  "durasi": 4.284
+ },
+ {
+  "nama": "vo-05",
+  "mulai": 15.291,
+  "durasi": 2.586
+ },
+ {
+  "nama": "vo-06",
+  "mulai": 17.998,
+  "durasi": 2.586
+ },
+ {
+  "nama": "vo-07",
+  "mulai": 20.704,
+  "durasi": 4.127
+ },
+ {
+  "nama": "vo-08",
+  "mulai": 24.951,
+  "durasi": 3.318
+ },
+ {
+  "nama": "vo-09",
+  "mulai": 28.389,
+  "durasi": 2.691
+ },
+ {
+  "nama": "vo-10",
+  "mulai": 31.199,
+  "durasi": 2.194
+ },
+ {
+  "nama": "vo-11",
+  "mulai": 33.513,
+  "durasi": 2.351
+ },
+ {
+  "nama": "vo-12",
+  "mulai": 35.984,
+  "durasi": 2.116
+ },
+ {
+  "nama": "vo-13",
+  "mulai": 38.22,
+  "durasi": 2.038
+ },
+ {
+  "nama": "vo-14",
+  "mulai": 40.378,
+  "durasi": 3.553
+ },
+ {
+  "nama": "vo-15",
+  "mulai": 44.051,
+  "durasi": 3.161
+ },
+ {
+  "nama": "vo-16",
+  "mulai": 47.331,
+  "durasi": 3.004
+ },
+ {
+  "nama": "vo-17",
+  "mulai": 50.456,
+  "durasi": 2.926
+ },
+ {
+  "nama": "vo-18",
+  "mulai": 53.501,
+  "durasi": 1.071
+ },
+ {
+  "nama": "vo-19",
+  "mulai": 54.692,
+  "durasi": 3.318
+ }
+]
