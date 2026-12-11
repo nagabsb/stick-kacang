@@ -1,0 +1,42 @@
+[
+ {
+  "nama": "vo-01",
+  "mulai": 0.0,
+  "durasi": 7.393
+ },
+ {
+  "nama": "vo-02",
+  "mulai": 7.493,
+  "durasi": 10.606
+ },
+ {
+  "nama": "vo-03",
+  "mulai": 18.198,
+  "durasi": 5.251
+ },
+ {
+  "nama": "vo-04",
+  "mulai": 23.549,
+  "durasi": 9.326
+ },
+ {
+  "nama": "vo-05",
+  "mulai": 32.975,
+  "durasi": 8.124
+ },
+ {
+  "nama": "vo-06",
+  "mulai": 41.199,
+  "durasi": 6.034
+ },
+ {
+  "nama": "vo-07",
+  "mulai": 47.333,
+  "durasi": 6.269
+ },
+ {
+  "nama": "vo-08",
+  "mulai": 53.702,
+  "durasi": 4.754
+ }
+]
