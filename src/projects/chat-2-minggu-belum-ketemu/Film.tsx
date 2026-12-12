@@ -199,24 +199,39 @@ const ChipMuncul: React.FC<{ at: number; children: React.ReactNode }> = ({ at, c
   return <g opacity={p} transform={`translate(0 ${(1 - eout(p)) * 22})`}>{children}</g>;
 };
 
-/* meja kafe di DEPAN tokoh (digambar setelah aktor). Bagian depan meja digambar
-   SOLID sampai bawah layar supaya kaki tokoh tertutup — tanpa itu dua tokoh terbaca
-   berdiri di belakang meja, bukan duduk. Brief: "Bima duduk di meja kafe ... Sinta di seberang meja". */
+/* kursi kafe di BELAKANG tokoh (digambar sebelum aktor): sandaran yang menyembul
+   di kiri-kanan badan. Ini yang membuat dua tokoh di depan meja terbaca DUDUK,
+   bukan berdiri di balik kounter. */
+const KursiKafe: React.FC<{ x: number }> = ({ x }) => (
+  <g>
+    <rect x={x - 132} y={880} width={264} height={330} rx={30} fill="#2a1c12" stroke="#4a3222" strokeWidth={7} />
+    <rect x={x - 108} y={908} width={216} height={14} rx={7} fill="#4a3222" />
+  </g>
+);
+
+/* meja kafe di DEPAN tokoh (digambar setelah aktor): permukaan setinggi pinggang +
+   apron yang menutupi paha. Kaki tokoh tetap terlihat di bawah meja (kaki di lantai) —
+   itu wajar untuk orang duduk, dan justru itu yang membuat adegan tidak terbaca berdiri.
+   Brief: "Bima duduk di meja kafe ... Sinta di seberang meja". */
 const MejaKafe: React.FC<{ x: number; y: number; w: number }> = ({ x, y, w }) => (
   <g>
-    {/* badan meja: menutup kaki tokoh sampai bawah frame */}
-    <rect x={x - w / 2} y={y + 22} width={w} height={420} fill="#3a2618" />
-    <rect x={x - w / 2} y={y + 22} width={w} height={16} fill="#4a3222" />
+    {/* apron meja: dari bawah permukaan sampai lantai — menutupi kaki, seperti meja restoran */}
+    <rect x={x - w / 2} y={y + 20} width={w} height={420} fill="#3a2618" />
+    <rect x={x - w / 2} y={y + 20} width={w} height={14} fill="#4a3222" />
     {/* permukaan meja */}
-    <rect x={x - w / 2} y={y} width={w} height={24} rx={7} fill="#6b4a31" />
-    <rect x={x - w / 2} y={y + 24} width={w} height={7} fill="#2c1d12" />
-    {/* dua cangkir kopi, satu di depan masing-masing tokoh */}
+    <rect x={x - w / 2} y={y} width={w} height={22} rx={7} fill="#6b4a31" />
+    <rect x={x - w / 2} y={y + 22} width={w} height={7} fill="#2c1d12" />
+    {/* dua cangkir kopi dengan gagang, satu di depan masing-masing tokoh */}
     {[-1, 1].map((s) => (
       <g key={s}>
-        <ellipse cx={x + s * w * 0.26} cy={y - 1} rx={42} ry={14} fill="#e8dccb" />
-        <ellipse cx={x + s * w * 0.26} cy={y - 8} rx={35} ry={12} fill="#7d4f2c" />
-        <ellipse cx={x + s * w * 0.26} cy={y - 10} rx={27} ry={8} fill="#3b2415" />
-        <path d={`M ${x + s * w * 0.26 + 34},${y - 12} q 20,4 0,14`} fill="none" stroke="#e8dccb" strokeWidth={7} />
+        <ellipse cx={x + s * w * 0.26} cy={y - 2} rx={40} ry={13} fill="#e8dccb" />
+        <ellipse cx={x + s * w * 0.26} cy={y - 9} rx={33} ry={11} fill="#7d4f2c" />
+        <ellipse cx={x + s * w * 0.26} cy={y - 11} rx={25} ry={7} fill="#2e1c10" />
+        <path d={`M ${x + s * w * 0.26 + s * 30},${y - 16} q ${s * 22},6 0,18`}
+          fill="none" stroke="#e8dccb" strokeWidth={7} strokeLinecap="round" />
+        {/* uap */}
+        <path d={`M ${x + s * w * 0.26 - 8},${y - 26} q 10,-14 0,-26 M ${x + s * w * 0.26 + 10},${y - 26} q 10,-14 0,-26`}
+          fill="none" stroke="#d8cfc2" strokeWidth={4} strokeLinecap="round" opacity={0.35} />
       </g>
     ))}
   </g>
@@ -285,6 +300,12 @@ const BEATS: Beat[] = [
       { nama: "bima", x: VW * 0.32, mood: "sad", look: [9, 4], armR: 58, elbowR: -34, hold: <Phone glow={0.9} />, scale: 2.0 },
       { nama: "sinta", x: VW * 0.68, mood: "happy", look: [-4, 8], armR: 44, elbowR: -30, hold: <Phone glow={0.75} />, scale: 2.0, facing: -1 },
     ],
+    prop: (
+      <g>
+        <KursiKafe x={VW * 0.32} />
+        <KursiKafe x={VW * 0.68} />
+      </g>
+    ),
     depan: <MejaKafe x={VW * 0.5} y={1195} w={960} /> },
 
   // 3 JANJI · cermin · MEDIUM · dimas angkat satu jari, push-in 1.0 -> 1.2
