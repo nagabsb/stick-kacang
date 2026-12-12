@@ -285,7 +285,7 @@ const BEATS: Beat[] = [
       { nama: "bima", x: VW * 0.32, mood: "sad", look: [9, 4], armR: 58, elbowR: -34, hold: <Phone glow={0.9} />, scale: 2.0 },
       { nama: "sinta", x: VW * 0.68, mood: "happy", look: [-4, 8], armR: 44, elbowR: -30, hold: <Phone glow={0.75} />, scale: 2.0, facing: -1 },
     ],
-    depan: <MejaKafe x={VW * 0.5} y={1290} w={880} /> },
+    depan: <MejaKafe x={VW * 0.5} y={1195} w={960} /> },
 
   // 3 JANJI · cermin · MEDIUM · dimas angkat satu jari, push-in 1.0 -> 1.2
   // kaki 1540 -> 1694, kepala 624 -> 595, tepi atas 465
