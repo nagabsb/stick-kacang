@@ -199,26 +199,26 @@ const ChipMuncul: React.FC<{ at: number; children: React.ReactNode }> = ({ at, c
   return <g opacity={p} transform={`translate(0 ${(1 - eout(p)) * 22})`}>{children}</g>;
 };
 
-/* meja kafe di DEPAN tokoh (digambar setelah aktor): permukaan meja, dua cangkir,
-   ponsel tergeletak — supaya adegan kafe terbaca sebagai dua orang duduk berhadapan,
-   bukan dua orang berdiri berdampingan. Brief: "Bima duduk di meja kafe ... Sinta di seberang meja". */
+/* meja kafe di DEPAN tokoh (digambar setelah aktor). Bagian depan meja digambar
+   SOLID sampai bawah layar supaya kaki tokoh tertutup — tanpa itu dua tokoh terbaca
+   berdiri di belakang meja, bukan duduk. Brief: "Bima duduk di meja kafe ... Sinta di seberang meja". */
 const MejaKafe: React.FC<{ x: number; y: number; w: number }> = ({ x, y, w }) => (
   <g>
-    <rect x={x - w / 2} y={y} width={w} height={26} rx={8} fill="#5a3f2c" />
-    <rect x={x - w / 2} y={y + 26} width={w} height={12} fill="#3f2b1e" />
-    <rect x={x - w / 2 + 40} y={y + 38} width={22} height={300} fill="#3f2b1e" />
-    <rect x={x + w / 2 - 62} y={y + 38} width={22} height={300} fill="#3f2b1e" />
-    {/* dua cangkir kopi, satu di sisi masing-masing */}
-    <g>
-      <ellipse cx={x - w * 0.26} cy={y - 2} rx={40} ry={13} fill="#e8dccb" />
-      <ellipse cx={x - w * 0.26} cy={y - 8} rx={34} ry={11} fill="#6b4326" />
-      <ellipse cx={x - w * 0.26} cy={y - 10} rx={26} ry={8} fill="#3b2415" />
-    </g>
-    <g>
-      <ellipse cx={x + w * 0.26} cy={y - 2} rx={40} ry={13} fill="#e8dccb" />
-      <ellipse cx={x + w * 0.26} cy={y - 8} rx={34} ry={11} fill="#6b4326" />
-      <ellipse cx={x + w * 0.26} cy={y - 10} rx={26} ry={8} fill="#3b2415" />
-    </g>
+    {/* badan meja: menutup kaki tokoh sampai bawah frame */}
+    <rect x={x - w / 2} y={y + 22} width={w} height={420} fill="#3a2618" />
+    <rect x={x - w / 2} y={y + 22} width={w} height={16} fill="#4a3222" />
+    {/* permukaan meja */}
+    <rect x={x - w / 2} y={y} width={w} height={24} rx={7} fill="#6b4a31" />
+    <rect x={x - w / 2} y={y + 24} width={w} height={7} fill="#2c1d12" />
+    {/* dua cangkir kopi, satu di depan masing-masing tokoh */}
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <ellipse cx={x + s * w * 0.26} cy={y - 1} rx={42} ry={14} fill="#e8dccb" />
+        <ellipse cx={x + s * w * 0.26} cy={y - 8} rx={35} ry={12} fill="#7d4f2c" />
+        <ellipse cx={x + s * w * 0.26} cy={y - 10} rx={27} ry={8} fill="#3b2415" />
+        <path d={`M ${x + s * w * 0.26 + 34},${y - 12} q 20,4 0,14`} fill="none" stroke="#e8dccb" strokeWidth={7} />
+      </g>
+    ))}
   </g>
 );
 
