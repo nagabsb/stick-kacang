@@ -199,6 +199,29 @@ const ChipMuncul: React.FC<{ at: number; children: React.ReactNode }> = ({ at, c
   return <g opacity={p} transform={`translate(0 ${(1 - eout(p)) * 22})`}>{children}</g>;
 };
 
+/* meja kafe di DEPAN tokoh (digambar setelah aktor): permukaan meja, dua cangkir,
+   ponsel tergeletak — supaya adegan kafe terbaca sebagai dua orang duduk berhadapan,
+   bukan dua orang berdiri berdampingan. Brief: "Bima duduk di meja kafe ... Sinta di seberang meja". */
+const MejaKafe: React.FC<{ x: number; y: number; w: number }> = ({ x, y, w }) => (
+  <g>
+    <rect x={x - w / 2} y={y} width={w} height={26} rx={8} fill="#5a3f2c" />
+    <rect x={x - w / 2} y={y + 26} width={w} height={12} fill="#3f2b1e" />
+    <rect x={x - w / 2 + 40} y={y + 38} width={22} height={300} fill="#3f2b1e" />
+    <rect x={x + w / 2 - 62} y={y + 38} width={22} height={300} fill="#3f2b1e" />
+    {/* dua cangkir kopi, satu di sisi masing-masing */}
+    <g>
+      <ellipse cx={x - w * 0.26} cy={y - 2} rx={40} ry={13} fill="#e8dccb" />
+      <ellipse cx={x - w * 0.26} cy={y - 8} rx={34} ry={11} fill="#6b4326" />
+      <ellipse cx={x - w * 0.26} cy={y - 10} rx={26} ry={8} fill="#3b2415" />
+    </g>
+    <g>
+      <ellipse cx={x + w * 0.26} cy={y - 2} rx={40} ry={13} fill="#e8dccb" />
+      <ellipse cx={x + w * 0.26} cy={y - 8} rx={34} ry={11} fill="#6b4326" />
+      <ellipse cx={x + w * 0.26} cy={y - 10} rx={26} ry={8} fill="#3b2415" />
+    </g>
+  </g>
+);
+
 /* ---------- adegan ---------- */
 type Actor = {
   nama: string; x: number; mood: Mood; look?: [number, number];
@@ -209,6 +232,7 @@ type Beat = {
   from: number; to: number; bg: string; transisi: Transisi;
   camFrom: number; camTo: number; camX?: number; camY?: number;
   actors: Actor[]; kartu?: React.ReactNode; prop?: React.ReactNode;
+  depan?: React.ReactNode;   // digambar SETELAH tokoh (meja, benda yang menutupi kaki)
 };
 
 const Scene: React.FC<{ f: number; b: Beat; k: number }> = ({ f, b, k }) => {
@@ -241,6 +265,7 @@ const Scene: React.FC<{ f: number; b: Beat; k: number }> = ({ f, b, k }) => {
           />
         );
       })}
+      {b.depan}
       {b.kartu}
     </g>
   );
@@ -259,7 +284,8 @@ const BEATS: Beat[] = [
     actors: [
       { nama: "bima", x: VW * 0.32, mood: "sad", look: [9, 4], armR: 58, elbowR: -34, hold: <Phone glow={0.9} />, scale: 2.0 },
       { nama: "sinta", x: VW * 0.68, mood: "happy", look: [-4, 8], armR: 44, elbowR: -30, hold: <Phone glow={0.75} />, scale: 2.0, facing: -1 },
-    ] },
+    ],
+    depan: <MejaKafe x={VW * 0.5} y={1290} w={880} /> },
 
   // 3 JANJI · cermin · MEDIUM · dimas angkat satu jari, push-in 1.0 -> 1.2
   // kaki 1540 -> 1694, kepala 624 -> 595, tepi atas 465
