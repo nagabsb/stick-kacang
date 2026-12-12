@@ -297,8 +297,8 @@ const BEATS: Beat[] = [
   // camY 770 s=2.0: kepala 595..624 · kaki 1694..1540 (di atas subtitle 1720)
   { from: 200, to: 563, bg: "kafe", transisi: "slide", camFrom: 1.2, camTo: 1.0, camX: VW * 0.5, camY: 770,
     actors: [
-      { nama: "bima", x: VW * 0.32, mood: "sad", look: [9, 4], armR: 58, elbowR: -34, hold: <Phone glow={0.9} />, scale: 2.0 },
-      { nama: "sinta", x: VW * 0.68, mood: "happy", look: [-4, 8], armR: 44, elbowR: -30, hold: <Phone glow={0.75} />, scale: 2.0, facing: -1 },
+      { nama: "bima", x: VW * 0.32, mood: "sad", look: [9, 4], armR: 12, elbowR: -18, hold: <Phone glow={0.9} />, scale: 2.0 },
+      { nama: "sinta", x: VW * 0.68, mood: "happy", look: [-4, 8], armR: 14, elbowR: -18, hold: <Phone glow={0.75} />, scale: 2.0, facing: -1 },
     ],
     prop: (
       <g>
