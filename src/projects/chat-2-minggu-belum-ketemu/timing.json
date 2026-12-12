@@ -1,0 +1,50 @@
+[
+ {
+  "nama": "vo-01",
+  "mulai": 0.0,
+  "durasi": 5.956,
+  "frame": 15
+ },
+ {
+  "nama": "vo-02",
+  "mulai": 6.176,
+  "durasi": 11.886,
+  "frame": 200
+ },
+ {
+  "nama": "vo-03",
+  "mulai": 18.282,
+  "durasi": 4.519,
+  "frame": 563
+ },
+ {
+  "nama": "vo-04",
+  "mulai": 23.021,
+  "durasi": 7.811,
+  "frame": 706
+ },
+ {
+  "nama": "vo-05",
+  "mulai": 31.051,
+  "durasi": 12.931,
+  "frame": 947
+ },
+ {
+  "nama": "vo-06",
+  "mulai": 44.202,
+  "durasi": 6.531,
+  "frame": 1341
+ },
+ {
+  "nama": "vo-07",
+  "mulai": 50.953,
+  "durasi": 4.127,
+  "frame": 1544
+ },
+ {
+  "nama": "vo-08",
+  "mulai": 55.3,
+  "durasi": 4.754,
+  "frame": 1674
+ }
+]
